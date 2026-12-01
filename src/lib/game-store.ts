@@ -20,6 +20,8 @@ type StoredGame = {
   answerTimeMs: number
   leaderboardVisibility: QuizSettings['leaderboardVisibility']
   showDistribution: boolean
+  autoplayAudio: boolean
+  audioDelaySeconds: number
   saveSession: boolean
   finalResults: GameResult[] | null
   completionPromise: Promise<void> | null
@@ -53,6 +55,8 @@ function ensureRealtimeState(game: StoredGame) {
   game.expiresAt ??= game.lastAccessedAt + GAME_MAX_AGE_MS
   game.leaderboardVisibility ??= 'all'
   game.showDistribution ??= true
+  game.autoplayAudio ??= false
+  game.audioDelaySeconds ??= 0
   // Rooms created before this setting was added always archived results.
   game.saveSession ??= true
   game.finalResults ??= null
@@ -126,7 +130,7 @@ export function createGame(quiz: QuizSet, origin: string | null, settings: QuizS
     joinUrl: origin ? `${origin}/game/${id}` : null,
     hostToken: token(), quiz: shuffledQuiz(quiz), choiceRevealMs: settings.choiceRevealSeconds * 1000,
     answerTimeMs: settings.answerTimeSeconds * 1000, leaderboardVisibility: settings.leaderboardVisibility,
-    showDistribution: settings.showDistribution, saveSession: settings.saveSession,
+    showDistribution: settings.showDistribution, autoplayAudio: settings.autoplayAudio, audioDelaySeconds: settings.audioDelaySeconds, saveSession: settings.saveSession,
     finalResults: null, completionPromise: null, phase: 'lobby',
     questionIndex: 0, questionStartedAt: null, isAnswerRevealed: false,
     players: [], answers: [], answersByQuestion: new Map(),
@@ -440,7 +444,7 @@ export function hostView(game: StoredGame): HostGameView {
     answers: game.phase === 'result' ? [] : [...(game.answersByQuestion.get(currentQuestion.id)?.values() ?? [])],
     results,
     leaderboardVisibility: game.leaderboardVisibility,
-    showDistribution: game.showDistribution,
+    showDistribution: game.showDistribution, autoplayAudio: game.autoplayAudio, audioDelaySeconds: game.audioDelaySeconds,
     correctDistribution,
   }
 }

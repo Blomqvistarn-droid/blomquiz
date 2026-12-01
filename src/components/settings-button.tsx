@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { LeaderboardVisibility } from '@/types/game'
 
-type Settings = { choiceRevealSeconds: string; answerTimeSeconds: string; leaderboardVisibility: LeaderboardVisibility; showDistribution: boolean; saveSession: boolean }
+type Settings = { choiceRevealSeconds: string; answerTimeSeconds: string; leaderboardVisibility: LeaderboardVisibility; showDistribution: boolean; saveSession: boolean; autoplayAudio: boolean; audioDelaySeconds: string }
 
 const leaderboardOptions: { value: LeaderboardVisibility; label: string }[] = [
   { value: 'hide', label: 'Dölj' },
@@ -18,7 +18,7 @@ export default function SettingsButton() {
   const body = useRef<HTMLDivElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [closing, setClosing] = useState(false)
-  const [settings, setSettings] = useState<Settings>({ choiceRevealSeconds: '5', answerTimeSeconds: '20', leaderboardVisibility: 'all', showDistribution: true, saveSession: false })
+  const [settings, setSettings] = useState<Settings>({ choiceRevealSeconds: '5', answerTimeSeconds: '20', leaderboardVisibility: 'all',   showDistribution: true,   saveSession: false, autoplayAudio: false, audioDelaySeconds: '0' })
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -57,7 +57,7 @@ export default function SettingsButton() {
       const response = await fetch('/api/admin/settings', { cache: 'no-store' })
       const result = await response.json()
       if (!response.ok) throw new Error(result.error || 'Kunde inte läsa inställningarna')
-      setSettings({ choiceRevealSeconds: String(result.choiceRevealSeconds), answerTimeSeconds: String(result.answerTimeSeconds), leaderboardVisibility: result.leaderboardVisibility, showDistribution: result.showDistribution ?? true, saveSession: result.saveSession ?? false })
+            setSettings({ choiceRevealSeconds: String(result.choiceRevealSeconds), answerTimeSeconds: String(result.answerTimeSeconds), leaderboardVisibility: result.leaderboardVisibility, showDistribution: result.showDistribution ?? true, saveSession: result.saveSession ?? false, autoplayAudio: result.autoplayAudio ?? false, audioDelaySeconds: String(result.audioDelaySeconds ?? 0) })
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Kunde inte läsa inställningarna')
     } finally {
@@ -79,12 +79,12 @@ export default function SettingsButton() {
           answerTimeSeconds: Number(settings.answerTimeSeconds),
           leaderboardVisibility: settings.leaderboardVisibility,
           showDistribution: settings.showDistribution,
-          saveSession: settings.saveSession,
+          saveSession: settings.saveSession, autoplayAudio: settings.autoplayAudio, audioDelaySeconds: Number(settings.audioDelaySeconds),
         }),
       })
       const result = await response.json()
       if (!response.ok) throw new Error(result.error || 'Kunde inte spara inställningarna')
-      setSettings({ choiceRevealSeconds: String(result.choiceRevealSeconds), answerTimeSeconds: String(result.answerTimeSeconds), leaderboardVisibility: result.leaderboardVisibility, showDistribution: result.showDistribution ?? true, saveSession: result.saveSession ?? false })
+            setSettings({ choiceRevealSeconds: String(result.choiceRevealSeconds), answerTimeSeconds: String(result.answerTimeSeconds), leaderboardVisibility: result.leaderboardVisibility, showDistribution: result.showDistribution ?? true, saveSession: result.saveSession ?? false, autoplayAudio: result.autoplayAudio ?? false, audioDelaySeconds: String(result.audioDelaySeconds ?? 0) })
       close()
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Kunde inte spara inställningarna')
@@ -128,6 +128,8 @@ export default function SettingsButton() {
               <span><strong className="block text-sm">Visa fördelning av rätta svar</strong><span className="text-muted mt-1 block text-xs">Visa klassdiagrammet på värdens slutskärm, även när resultattavlan är dold.</span></span>
               <input className="settings-switch-input" type="checkbox" role="switch" checked={settings.showDistribution} disabled={loading || saving} onChange={(event) => setSettings({ ...settings, showDistribution: event.target.checked })} />
             </label>
+            <label className="settings-switch-row"><span><strong className="block text-sm">Spela upp ljud automatiskt</strong><span className="text-muted mt-1 block text-xs">Spela upp frågans ljud automatiskt på värdens skärm. Spelarna använder spelknappen.</span></span><input className="settings-switch-input" type="checkbox" role="switch" checked={settings.autoplayAudio} disabled={loading || saving} onChange={(event) => setSettings({ ...settings, autoplayAudio: event.target.checked })} /></label>
+                       <label className="block"><span className="label">Starta ljudet efter</span><span className="settings-input-wrap"><input className="field" type="number" min="0" max="60" step="1" required disabled={loading || saving || !settings.autoplayAudio} value={settings.audioDelaySeconds} onChange={(event) => setSettings({ ...settings, audioDelaySeconds: event.target.value })} /><span>sekunder</span></span><span className="text-muted mt-2 block text-xs">0–60 sekunder efter att frågan visas; gäller bara automatisk uppspelning.</span></label>
             <label className="settings-switch-row">
               <span><strong className="block text-sm">Spara session</strong><span className="text-muted mt-1 block text-xs">Spara det avslutade quizets resultattavla i data/sessions. Av som standard.</span></span>
               <input className="settings-switch-input" type="checkbox" role="switch" checked={settings.saveSession} disabled={loading || saving} onChange={(event) => setSettings({ ...settings, saveSession: event.target.checked })} />

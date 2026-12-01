@@ -15,6 +15,7 @@
     },
     {
       "body": "Vilken bildinformation används vanligtvis som indata till Hough-linjedetektion?",
+      "audio": "/media/test.wav",
       "choices": [
         { "body": "Kantpixlar", "is_correct": true },
         { "body": "Ljudsampel", "is_correct": false },

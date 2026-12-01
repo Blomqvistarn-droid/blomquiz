@@ -4,7 +4,7 @@ import { readFile, rename, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { LeaderboardVisibility } from '@/types/game'
 
-export type QuizSettings = {
+export type QuizSettings = { autoplayAudio: boolean; audioDelaySeconds: number
   choiceRevealSeconds: number
   answerTimeSeconds: number
   leaderboardVisibility: LeaderboardVisibility
@@ -12,7 +12,7 @@ export type QuizSettings = {
   saveSession: boolean
 }
 
-export const DEFAULT_QUIZ_SETTINGS: QuizSettings = {
+export const DEFAULT_QUIZ_SETTINGS: QuizSettings = { autoplayAudio: false, audioDelaySeconds: 0,
   choiceRevealSeconds: 5,
   answerTimeSeconds: 20,
   leaderboardVisibility: 'all',
@@ -26,7 +26,7 @@ export function parseQuizSettings(value: unknown): QuizSettings {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
     throw new Error('Ogiltiga quizinställningar')
   }
-  const { choiceRevealSeconds, answerTimeSeconds, leaderboardVisibility = 'all', showDistribution = true, saveSession = false } = value as Record<string, unknown>
+  const { choiceRevealSeconds, answerTimeSeconds, leaderboardVisibility = 'all', showDistribution = true, saveSession = false, autoplayAudio = false, audioDelaySeconds = 0 } = value as Record<string, unknown>
   if (!Number.isInteger(choiceRevealSeconds) || (choiceRevealSeconds as number) < 0 || (choiceRevealSeconds as number) > 20) {
     throw new Error('Fördröjningen för svarsalternativ måste vara ett heltal från 0 till 20 sekunder')
   }
@@ -42,11 +42,16 @@ export function parseQuizSettings(value: unknown): QuizSettings {
   if (typeof saveSession !== 'boolean') {
     throw new Error('Välj om sessionen ska sparas')
   }
+  if (!Number.isInteger(audioDelaySeconds) || (audioDelaySeconds as number) < 0 || (audioDelaySeconds as number) > 60) {
+    throw new Error('Fördröjningen för ljud måste vara ett heltal från 0 till 60 sekunder')
+  }
   return {
     choiceRevealSeconds: choiceRevealSeconds as number,
     answerTimeSeconds: answerTimeSeconds as number,
     leaderboardVisibility: leaderboardVisibility as LeaderboardVisibility,
     showDistribution,
+    autoplayAudio: autoplayAudio === true,
+    audioDelaySeconds: audioDelaySeconds as number,
     saveSession,
   }
 }

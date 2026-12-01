@@ -42,5 +42,7 @@ export type HostGameView = {
   results: GameResult[]
   leaderboardVisibility: LeaderboardVisibility
   showDistribution: boolean
+  autoplayAudio: boolean
+  audioDelaySeconds: number
   correctDistribution: number[]
 }
