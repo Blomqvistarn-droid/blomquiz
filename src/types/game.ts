@@ -2,7 +2,12 @@ export type Choice = { id: string; body: string; is_correct: boolean }
 export type Question = { id: string; order: number; body: string; image?: string; audio?: string; choices: Choice[] }
 export type QuizSet = { id: string; name: string; description: string; questions: Question[] }
 export type QuizSummary = Pick<QuizSet, 'id' | 'name' | 'description'> & { questionCount: number }
-export type Participant = { id: string; nickname: string }
+export type Participant = { id: string; nickname: string; teamId?: string | null }
+export type Team = { id: string; name: string; color: string }
+export type TeamAssignment = 'self' | 'host' | 'auto'
+export type TeamSummary = Team & { memberCount: number; connectedCount: number }
+export type TeamStanding = TeamSummary & { rank: number; totalScore: number; averageScore: number; averageCorrect: number }
+export type TeamInfo = { assignment: TeamAssignment; teams: TeamSummary[]; standings: TeamStanding[] }
 export type Answer = { participantId: string; questionId: string; choiceId: string; score: number }
 export type GameResult = Participant & { totalScore: number; correctCount: number }
 export type PlayerResult = { totalScore: number; correctCount: number }
@@ -23,6 +28,9 @@ export type PlayerGameView = {
   question: PlayerQuestion | null
   selectedChoiceId: string | null
   result: PlayerResult | null
+  teamMode: boolean
+  teamInfo: TeamInfo | null
+  myTeamId: string | null
 }
 export type HostGameView = {
   revision: number
@@ -45,4 +53,7 @@ export type HostGameView = {
   autoplayAudio: boolean
   audioDelaySeconds: number
   correctDistribution: number[]
+  teamMode: boolean
+  teamInfo: TeamInfo | null
+  connectedIds: string[]
 }

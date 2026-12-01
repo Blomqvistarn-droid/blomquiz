@@ -1,11 +1,14 @@
 import { FormEvent, useState } from 'react'
 import { ArrowIcon, SparkIcon } from '@/components/ui'
+import type { TeamInfo } from '@/types/game'
 
-export default function Lobby({ gameId, onRegistered }: {
+export default function Lobby({ gameId, onRegistered, teamInfo }: {
   gameId: string
+  teamInfo?: TeamInfo | null
   onRegistered: (player: { id: string; token: string; nickname: string }) => void
 }) {
   const [nickname, setNickname] = useState('')
+  const [teamId, setTeamId] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
 
@@ -15,7 +18,7 @@ export default function Lobby({ gameId, onRegistered }: {
     try {
       const response = await fetch(`/api/games/${gameId}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'join', nickname }),
+        body: JSON.stringify({ action: 'join', nickname, teamId: teamId || undefined }),
       })
       const player = await response.json()
       if (!response.ok) throw new Error(player.error)
@@ -39,6 +42,11 @@ export default function Lobby({ gameId, onRegistered }: {
         <input id="nickname" className="field text-lg" type="text" value={nickname}
           onChange={(event) => setNickname(event.target.value)} placeholder="Vad ska vi kalla dig?" maxLength={20} required autoComplete="nickname" />
         <p className="text-muted mt-2 text-xs">Upp till 20 tecken. Gör det till ditt eget.</p>
+        {teamInfo?.assignment === 'self' && <fieldset className="mt-6"><legend className="label">Välj lag</legend>
+          <div className="flex flex-wrap gap-2">{teamInfo.teams.map((team) => <button key={team.id} type="button" className={teamId === team.id ? 'btn-primary' : 'btn-secondary'} onClick={() => setTeamId(team.id)}>
+            <span className="mr-2 inline-block h-3 w-3 rounded-full" style={{ background: team.color }} />{team.name}
+          </button>)}</div></fieldset>}
+        {teamInfo && teamInfo.assignment !== 'self' && <p className="text-muted mt-4 text-sm">{teamInfo.assignment === 'auto' ? 'Du placeras automatiskt i ett lag.' : 'Värden placerar dig i ett lag.'}</p>}
         {error && <p role="alert" className="notice mt-5 text-sm">{error}</p>}
         <button disabled={sending} className="btn-primary btn-success mt-7 w-full py-4">{sending ? 'Går med i rummet...' : 'Gå med i spelet'} <ArrowIcon /></button>
       </form>

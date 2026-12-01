@@ -1,5 +1,6 @@
 import { Delay, StatPill } from '@/components/ui'
 import type { HostGameView } from '@/types/game'
+import { TeamStandings } from '@/components/team-standings'
 
 const plotHeight = 170
 
@@ -77,6 +78,7 @@ export default function Results({ view, onReturnHome, closing }: { view: HostGam
         </button>
       </div>
     </section>
+    {view.teamInfo && !hidden && <div className="mt-10"><TeamStandings standings={view.teamInfo.standings} title="Slutlig lagställning" /></div>}
     {showLeaderboard && <section className="mt-10" aria-labelledby="leaderboard-title">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div><p className="eyebrow">De slutliga placeringarna</p><h2 id="leaderboard-title" className="mt-2 text-2xl font-bold">{leaderboardLabel}</h2></div>
