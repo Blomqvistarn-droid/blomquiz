@@ -61,9 +61,9 @@ export function useGameView<T extends LiveView>(
           headers, cache: 'no-store', signal: requestController.signal,
         })
         if (!response.ok) throw new Error(response.status === 404
-          ? 'Game not found. The server may have restarted.'
-          : response.status === 403 ? 'Room access is no longer valid.' : 'Could not connect to game')
-        if (!response.body) throw new Error('The server did not open a live connection')
+          ? 'Spelet hittades inte. Servern kan ha startats om.'
+                    : response.status === 403 ? 'Rumsåtkomsten är inte längre giltig.' : 'Kunde inte ansluta till spelet')
+                  if (!response.body) throw new Error('Servern öppnade ingen liveanslutning')
 
         const reader = response.body.getReader()
         const decoder = new TextDecoder()
@@ -73,7 +73,7 @@ export function useGameView<T extends LiveView>(
           const { value, done } = await reader.read()
           if (done) break
           buffer += decoder.decode(value, { stream: true })
-          if (buffer.length > 1_000_000) throw new Error('Live update was too large')
+          if (buffer.length > 1_000_000) throw new Error('Liveuppdateringen var för stor')
           let end = buffer.indexOf('\n\n')
           while (end !== -1) {
             const frame = buffer.slice(0, end)
@@ -90,11 +90,11 @@ export function useGameView<T extends LiveView>(
             end = buffer.indexOf('\n\n')
           }
         }
-        if (active && !document.hidden) throw new Error('Live connection closed')
+        if (active && !document.hidden) throw new Error('Liveanslutningen stängdes')
       } catch (cause) {
         if (active && !document.hidden && !isFinished()) {
           setError(cause instanceof Error && cause.name !== 'AbortError'
-            ? cause.message : 'Live connection lost. Reconnecting...')
+            ? cause.message : 'Liveanslutningen bröts. Ansluter igen...')
         }
       } finally {
         requestController.abort()

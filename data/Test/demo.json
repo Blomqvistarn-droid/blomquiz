@@ -1,0 +1,52 @@
+{
+  "name": "CVPR Demo",
+  "type": "Easy Quiz",
+  "description": "Grundläggande Hough-linjedetektion och HOG-deskriptorer",
+  "questions": [
+    {
+      "body": "Vad hjälper Hough-transformen till att upptäcka i en bild?",
+      "choices": [
+        { "body": "Linjer och andra geometriska former", "is_correct": true },
+        { "body": "Ljudfrekvenser", "is_correct": false },
+        { "body": "Filbehörigheter", "is_correct": false },
+        { "body": "Nätverksadresser", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken bildinformation används vanligtvis som indata till Hough-linjedetektion?",
+      "choices": [
+        { "body": "Kantpixlar", "is_correct": true },
+        { "body": "Ljudsampel", "is_correct": false },
+        { "body": "Bildfilnamn", "is_correct": false },
+        { "body": "Tangentbordshändelser", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad indikerar en topp i röstningsrummet vid Hough-linjedetektion?",
+      "choices": [
+        { "body": "En sannolik linje i bilden", "is_correct": true },
+        { "body": "Bildens bredd", "is_correct": false },
+        { "body": "Antalet färger", "is_correct": false },
+        { "body": "En saknad pixel", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad står HOG för?",
+      "choices": [
+        { "body": "Histogram of Oriented Gradients (histogram över orienterade gradienter)", "is_correct": true },
+        { "body": "History of Optical Geometry", "is_correct": false },
+        { "body": "High Output Graphics", "is_correct": false },
+        { "body": "Horizontal Object Grid", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad sammanfattar en HOG-deskriptor i ett litet bildområde?",
+      "choices": [
+        { "body": "Riktningarna på intensitetsförändringar", "is_correct": true },
+        { "body": "Filens skapandedatum", "is_correct": false },
+        { "body": "Kameramärket", "is_correct": false },
+        { "body": "Bildens nätverksplats", "is_correct": false }
+      ]
+    }
+  ]
+}

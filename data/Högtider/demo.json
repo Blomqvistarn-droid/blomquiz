@@ -1,0 +1,52 @@
+{
+  "name": "Julquiz 2026",
+  "type": "Easy Quiz",
+  "description": "Ett quiz om vad du kan om julen",
+  "questions": [
+    {
+      "body": "Vilket protokoll översätter ett domännamn till en IP-adress?",
+      "choices": [
+        { "body": "DNS", "is_correct": true },
+        { "body": "HTTP", "is_correct": false },
+        { "body": "SSH", "is_correct": false },
+        { "body": "SMTP", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken enhet vidarebefordrar paket mellan olika nätverk?",
+      "choices": [
+        { "body": "Router", "is_correct": true },
+        { "body": "Skärm", "is_correct": false },
+        { "body": "Tangentbord", "is_correct": false },
+        { "body": "Skrivare", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad identifierar en IP-adress i ett nätverk?",
+      "choices": [
+        { "body": "En enhet eller ett nätverksgränssnitt", "is_correct": true },
+        { "body": "En fils storlek", "is_correct": false },
+        { "body": "En skärms upplösning", "is_correct": false },
+        { "body": "En tangentbordslayout", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilket transportprotokoll ger tillförlitlig leverans i rätt ordning?",
+      "choices": [
+        { "body": "TCP", "is_correct": true },
+        { "body": "UDP", "is_correct": false },
+        { "body": "IP", "is_correct": false },
+        { "body": "ARP", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken enhet kopplar vanligtvis ihop datorer i samma lokala nätverk?",
+      "choices": [
+        { "body": "Switch", "is_correct": true },
+        { "body": "Projektor", "is_correct": false },
+        { "body": "Skanner", "is_correct": false },
+        { "body": "Högtalare", "is_correct": false }
+      ]
+    }
+  ]
+}

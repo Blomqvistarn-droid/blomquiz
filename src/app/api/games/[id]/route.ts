@@ -6,7 +6,7 @@ type Context = { params: Promise<{ id: string }> }
 
 export async function GET(request: Request, { params }: Context) {
   const game = getGame((await params).id)
-  if (!game) return Response.json({ error: 'Game not found' }, { status: 404 })
+  if (!game) return Response.json({ error: 'Spelet hittades inte' }, { status: 404 })
   const host = isHost(game, request.headers.get('x-host-token'))
   const player = authenticatePlayer(game, request.headers.get('x-player-id'), request.headers.get('x-player-token'))
   const etag = `"${game.id}-${host ? 'host' : player?.id ?? 'guest'}-${gameRevision(game)}"`
@@ -18,7 +18,7 @@ export async function GET(request: Request, { params }: Context) {
 
 export async function POST(request: Request, { params }: Context) {
   const game = getGame((await params).id)
-  if (!game) return Response.json({ error: 'Game not found' }, { status: 404 })
+  if (!game) return Response.json({ error: 'Spelet hittades inte' }, { status: 404 })
   const body = await request.json().catch(() => null)
   try {
     if (body?.action === 'join' && typeof body.nickname === 'string') {
@@ -26,33 +26,33 @@ export async function POST(request: Request, { params }: Context) {
     }
     if (body?.action === 'answer' && typeof body.choiceId === 'string') {
       const player = authenticatePlayer(game, request.headers.get('x-player-id'), request.headers.get('x-player-token'))
-      if (!player) return Response.json({ error: 'Invalid player credentials' }, { status: 403 })
+      if (!player) return Response.json({ error: 'Ogiltiga spelaruppgifter' }, { status: 403 })
       submitAnswer(game, player, body.choiceId)
       return Response.json({ ok: true })
     }
     if (body?.action === 'close') {
       if (!isHost(game, request.headers.get('x-host-token'))) {
-        return Response.json({ error: 'Invalid host credentials' }, { status: 403 })
+        return Response.json({ error: 'Ogiltiga värduppgifter' }, { status: 403 })
       }
       closeGame(game)
       return Response.json({ ok: true })
     }
     if (body?.action === 'cancel') {
       if (!isHost(game, request.headers.get('x-host-token'))) {
-        return Response.json({ error: 'Invalid host credentials' }, { status: 403 })
+        return Response.json({ error: 'Ogiltiga värduppgifter' }, { status: 403 })
       }
       cancelGame(game)
       return Response.json({ ok: true })
     }
     if (typeof body?.action === 'string' && ['start', 'reveal', 'next'].includes(body.action)) {
       if (!isHost(game, request.headers.get('x-host-token'))) {
-        return Response.json({ error: 'Invalid host credentials' }, { status: 403 })
+        return Response.json({ error: 'Ogiltiga värduppgifter' }, { status: 403 })
       }
       await hostAction(game, body.action)
       return Response.json(hostView(game))
     }
-    return Response.json({ error: 'Invalid action' }, { status: 400 })
+    return Response.json({ error: 'Ogiltig åtgärd' }, { status: 400 })
   } catch (error) {
-    return Response.json({ error: error instanceof Error ? error.message : 'Invalid request' }, { status: error instanceof SessionArchiveError ? 500 : 400 })
+    return Response.json({ error: error instanceof Error ? error.message : 'Ogiltig begäran' }, { status: error instanceof SessionArchiveError ? 500 : 400 })
   }
 }

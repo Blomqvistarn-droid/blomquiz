@@ -38,22 +38,22 @@ const SharePoll = memo(function SharePoll({ defaultUrl, id }: { defaultUrl: stri
       try { successful = document.execCommand('copy') } catch { /* Clipboard may be blocked. */ }
     }
     setCopied(successful)
-    setCopyHint(successful ? '' : 'Press Ctrl+C or Cmd+C to copy the selected link.')
+    setCopyHint(successful ? '' : 'Tryck Ctrl+C eller Cmd+C för att kopiera den markerade länken.')
     if (successful) window.setTimeout(() => setCopied(false), 1800)
   }
 
   return <section className="glass h-full p-6 sm:p-7" aria-labelledby="poll-share-title">
-    <p className="eyebrow">Invite participants</p>
-    <h2 id="poll-share-title" className="mt-2 text-2xl font-bold">Scan to vote</h2>
+    <p className="eyebrow">    Bjud in deltagare</p>
+        <h2 id="poll-share-title" className="mt-2 text-2xl font-bold">Skanna för att rösta</h2>
     <div className="qr-frame mx-auto mt-6 flex aspect-square w-full max-w-[360px] items-center justify-center p-4">
-      {qrUrl ? <Canvas text={qrUrl} options={qrOptions} /> : <p className="max-w-56 text-center text-sm font-semibold text-slate-700">Enter a network address below to generate the QR code.</p>}
+      {qrUrl ? <Canvas text={qrUrl} options={qrOptions} /> : <p className="max-w-56 text-center text-sm font-semibold text-slate-700">Ange en nätverksadress nedan för att skapa QR-koden.</p>}
     </div>
     <div className="glass-soft mt-6 flex items-center justify-between gap-4 px-5 py-4">
-      <span className="eyebrow">Poll code</span><strong className="font-mono text-3xl font-extrabold tracking-[.08em]">{id}</strong>
+      <span className="eyebrow">Omröstningskod</span><strong className="font-mono text-3xl font-extrabold tracking-[.08em]">{id}</strong>
     </div>
-    <label className="mt-5 block"><span className="label">Participant link</span><input ref={input} className="field text-sm" value={url} onChange={(event) => { setUrl(event.target.value); setCopied(false); setCopyHint('') }} /></label>
-    <p className="text-muted mt-2 text-xs">Share this link with participants. For local hosting, their phones must be on the same network.</p>
-    <button className="btn-secondary mt-4 w-full" type="button" disabled={!qrUrl} onClick={copy}>{copied ? 'Copied!' : 'Copy poll link'}</button>
+    <label className="mt-5 block"><span className="label">Deltagarlänk</span><input ref={input} className="field text-sm" value={url} onChange={(event) => { setUrl(event.target.value); setCopied(false); setCopyHint('') }} /></label>
+    <p className="text-muted mt-2 text-xs">Dela den här länken med deltagarna. Vid lokal värdning måste deras telefoner vara på samma nätverk.</p>
+    <button className="btn-secondary mt-4 w-full" type="button" disabled={!qrUrl} onClick={copy}>{copied ? 'Kopierad!' : 'Kopiera omröstningslänk'}</button>
     {copyHint && <p className="text-muted mt-2 text-xs" role="status">{copyHint}</p>}
   </section>
 })
@@ -66,13 +66,13 @@ function PollChart({ view, working, onEnd, onLeave }: {
 }) {
   return <section className="glass h-full p-6 sm:p-8" aria-labelledby="poll-chart-title">
     <div className="flex flex-wrap items-start justify-between gap-4">
-      <div><p className="eyebrow">{view.phase === 'open' ? 'Live results' : 'Final results'}</p><h2 id="poll-chart-title" className="mt-2 text-2xl font-bold">{view.question}</h2></div>
-      <StatPill accent={view.phase === 'open' ? 'cyan' : 'mint'}>{view.phase === 'open' ? 'Open' : 'Ended'}</StatPill>
+      <div><p className="eyebrow">{view.phase === 'open' ? 'Live-resultat' : 'Slutresultat'}</p><h2 id="poll-chart-title" className="mt-2 text-2xl font-bold">{view.question}</h2></div>
+      <StatPill accent={view.phase === 'open' ? 'cyan' : 'mint'}>{view.phase === 'open' ? 'Öppen' : 'Avslutad'}</StatPill>
     </div>
     <div className="glass-soft mt-7 flex items-baseline justify-between gap-3 px-5 py-4" aria-live="polite">
-      <span className="font-semibold">Submitted</span><strong className="text-3xl font-extrabold tabular-nums">{view.submissionCount}</strong>
+      <span className="font-semibold">Inskickade</span><strong className="text-3xl font-extrabold tabular-nums">{view.submissionCount}</strong>
     </div>
-    <div className="mt-8 space-y-5" aria-label="Vote distribution">
+    <div className="mt-8 space-y-5" aria-label="Röstfördelning">
       {view.options.map((option, index) => {
         const count = view.voteCounts[option.id] ?? 0
         const percent = view.submissionCount ? Math.round(count / view.submissionCount * 100) : 0
@@ -82,13 +82,13 @@ function PollChart({ view, working, onEnd, onLeave }: {
         </div>
       })}
     </div>
-    <p className="text-muted mt-8 text-sm">{view.phase === 'open' ? 'The chart updates as participants submit.' : view.endedAutomatically ? 'The poll closed after one hour. Participants can see the final results.' : 'Participants can now see these results on their devices.'}</p>
+    <p className="text-muted mt-8 text-sm">{view.phase === 'open' ? 'Diagrammet uppdateras när deltagare skickar in.' : view.endedAutomatically ? 'Omröstningen stängdes efter en timme. Deltagarna kan se slutresultatet.' : 'Deltagarna kan nu se de här resultaten på sina enheter.'}</p>
     <div className="mt-5 flex flex-wrap gap-3">
       {view.phase === 'open'
-        ? <button className="btn-cancel" type="button" disabled={working} onClick={onEnd}>{working ? 'Ending poll…' : 'End poll'}</button>
+        ? <button className="btn-cancel" type="button" disabled={working} onClick={onEnd}>{working ? 'Avslutar omröstningen…' : 'Avsluta omröstningen'}</button>
         : <>
-          <button className="btn-secondary" type="button" disabled={working} onClick={() => onLeave(true)}>Modify poll</button>
-          <button className="btn-primary btn-success" type="button" disabled={working} onClick={() => onLeave(false)}>{working ? 'Closing…' : 'Close and go home'}</button>
+          <button className="btn-secondary" type="button" disabled={working} onClick={() => onLeave(true)}>Ändra omröstningen</button>
+          <button className="btn-primary btn-success" type="button" disabled={working} onClick={() => onLeave(false)}>{working ? 'Stänger…' : 'Stäng och gå till Hem'}</button>
         </>}
     </div>
   </section>
@@ -103,7 +103,7 @@ export default function HostPoll({ params }: { params: Promise<{ id: string }> }
   useEffect(() => {
     const token = localStorage.getItem(`host:poll:${id}`) ?? ''
     setHostToken(token)
-    if (!token) setError('Host access is only available in the browser that created this poll.')
+    if (!token) setError('Värdåtkomst är endast tillgänglig i webbläsaren som skapade den här omröstningen.')
   }, [id, setError])
 
   const end = async () => {
@@ -115,11 +115,11 @@ export default function HostPoll({ params }: { params: Promise<{ id: string }> }
         body: JSON.stringify({ action: 'end' }),
       })
       const result = await response.json()
-      if (!response.ok) throw new Error(result.error || 'Could not end poll')
+      if (!response.ok) throw new Error(result.error || 'Kunde inte avsluta omröstningen')
       applyView(result)
       setError('')
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not end poll')
+      setError(cause instanceof Error ? cause.message : 'Kunde inte avsluta omröstningen')
     } finally { setWorking(false) }
   }
 
@@ -132,22 +132,22 @@ export default function HostPoll({ params }: { params: Promise<{ id: string }> }
         body: JSON.stringify({ action: 'close' }),
       })
       const result = await response.json()
-      if (!response.ok) throw new Error(result.error || 'Could not close poll')
+      if (!response.ok) throw new Error(result.error || 'Kunde inte stänga omröstningen')
       if (modify) sessionStorage.setItem('poll:draft', JSON.stringify({ question: view.question, options: view.options.map((option) => option.text) }))
       localStorage.removeItem(`host:poll:${id}`)
       window.location.assign(modify ? '/host/dashboard/polls/new' : '/host/dashboard')
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not close poll')
+      setError(cause instanceof Error ? cause.message : 'Kunde inte stänga omröstningen')
       setWorking(false)
     }
   }
 
   return <main className="app-shell"><div className="surface">
-    <header className="container-game flex flex-wrap items-center justify-between gap-4 py-5 sm:py-7"><Link href="/host/dashboard" aria-label="Back to home"><Brand /></Link><StatPill accent="mint"><span className="live-dot" /> Host poll</StatPill></header>
+    <header className="container-game flex flex-wrap items-center justify-between gap-4 py-5 sm:py-7"><Link href="/host/dashboard" aria-label="Tillbaka till Hem"><Brand /></Link><StatPill accent="mint"><span className="live-dot" /> Värd för omröstning</StatPill></header>
     {error && <div className="container-game"><p className="notice mb-5" role="alert">{error}</p></div>}
-    {!view && !error && <div className="container-game glass mt-8 flex min-h-72 items-center justify-center"><p className="text-muted">Preparing your poll…</p></div>}
+    {!view && !error && <div className="container-game glass mt-8 flex min-h-72 items-center justify-center"><p className="text-muted">Förbereder din omröstning…</p></div>}
     {view && <div className="container-game pb-16 animate-in">
-      <div className="mb-8"><p className="eyebrow">{view.phase === 'open' ? 'Ready for responses' : 'Poll complete'}</p><h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">{view.phase === 'open' ? 'Your poll is live.' : 'Poll results'}</h1><p className="text-muted mt-3">{view.phase === 'open' ? 'Share the link or QR code. Each browser can submit once to this poll.' : view.endedAutomatically ? 'This poll closed automatically after one hour. Everyone can see the final totals.' : 'Responses are closed. Everyone can see the final totals.'}</p></div>
+      <div className="mb-8"><p className="eyebrow">{view.phase === 'open' ? 'Redo för svar' : 'Omröstningen är slut'}</p><h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">{view.phase === 'open' ? 'Din omröstning är live.' : 'Omröstningsresultat'}</h1><p className="text-muted mt-3">{view.phase === 'open' ? 'Dela länken eller QR-koden. Varje webbläsare kan svara en gång på omröstningen.' : view.endedAutomatically ? 'Omröstningen stängdes automatiskt efter en timme. Alla kan se slutsummorna.' : 'Svaren är stängda. Alla kan se slutsummorna.'}</p></div>
       <div className="grid gap-5 lg:grid-cols-2"><Delay index={1}><PollChart view={view} working={working} onEnd={end} onLeave={leave} /></Delay><Delay index={2}><SharePoll key={id} defaultUrl={view.joinUrl} id={id} /></Delay></div>
     </div>}
   </div></main>

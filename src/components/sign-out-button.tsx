@@ -11,6 +11,6 @@ export default function SignOutButton() {
       <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5" />
       <path d="m15 8 4 4-4 4M19 12H9" />
     </svg>
-    Sign out
+    Logga ut
   </button>
 }

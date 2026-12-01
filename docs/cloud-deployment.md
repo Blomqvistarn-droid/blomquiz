@@ -1,15 +1,15 @@
-# Deploy a free Quizlet demo on Render
+# Driftsätt en gratis Quizlet-demo på Render
 
-Render can run this full Next.js app as one Node.js **Web Service** with a public HTTPS URL. Its free plan is available without adding a payment method and includes 750 free instance hours per workspace each month. The service sleeps after 15 minutes without inbound traffic; that limitation matters because this app stores live rooms in server memory. [Render free service limits](https://render.com/docs/free) · [Render free-tier overview](https://render.com/articles/platforms-with-a-real-free-tier-for-developers-in-2026)
+Render kan köra hela den här Next.js-appen som en Node.js-**webbtjänst** med en publik HTTPS-URL. Gratisplanen kräver inget betalkort och inkluderar 750 gratis instanstimmar per arbetsyta och månad. Tjänsten går i vila efter 15 minuter utan inkommande trafik; den begränsningen är viktig eftersom appen lagrar live-rum i serverminnet. [Renders gränser för gratistjänster](https://render.com/docs/free) · [Översikt över Renders gratisnivå](https://render.com/articles/platforms-with-a-real-free-tier-for-developers-in-2026)
 
 
-## 1. Prepare the repository
+## 1. Förbered repositoriet
 
-1. Use Node.js 22 locally. The project's `package.json` also requests Node 22 for Render. [Render Node version selection](https://render.com/docs/node-version)
-2. From the project root, run `npm ci`, `npm run typecheck`, and `npm run build`.
-3. Review `git status --short`. Quiz JSON files in `data/` must be committed because Render deploys from Git.
-4. Confirm that `.env.local`, `.env`, and `.quiz-settings.json` are absent from the staged changes. The repository ignores them. Keep your admin password out of GitHub.
-5. Commit the reviewed files and push the branch you want to deploy:
+1. Använd Node.js 22 lokalt. Projektets `package.json` begär även Node 22 för Render. [Val av Node-version på Render](https://render.com/docs/node-version)
+2. Kör `npm ci`, `npm run typecheck` och `npm run build` från projektets rot.
+3. Granska `git status --short`. Quiz-JSON-filer i `data/` måste committas eftersom Render driftsätter från Git.
+4. Bekräfta att `.env.local`, `.env` och `.quiz-settings.json` inte finns bland de köade ändringarna. Repositoriet ignorerar dem. Håll ditt adminlösenord borta från GitHub.
+5. Committa de granskade filerna och pusha grenen du vill driftsätta:
 
    ```sh
    git add -A
@@ -18,40 +18,40 @@ Render can run this full Next.js app as one Node.js **Web Service** with a publi
    git push origin HEAD
    ```
 
-If your GitHub repository is public, the quiz JSON files are public too. Use a private repository if questions should remain hidden before the demo.
+Om ditt GitHub-repository är publikt är quiz-JSON-filerna också publika. Använd ett privat repository om frågorna ska vara dolda före demon.
 
-## 2. Create the Render service
+## 2. Skapa Render-tjänsten
 
-1. Sign in at the [Render dashboard](https://dashboard.render.com/) and select **New** → **Web Service**. Do not select **Static Site**; this app needs its API routes and live server. [Render Next.js deployment guide](https://render.com/docs/deploy-nextjs-app)
-2. Connect your GitHub account, select this repository, and select the pushed branch.
-3. Enter a service name such as `quizlet-demo`. Choose **Node** as the language, a nearby available region, and the **Free** instance type.
-4. Set **Build Command** to `npm ci && npm run build`.
-5. Set **Start Command** to `npm run start -- -H 0.0.0.0 -p 10000`. Render's default service port is 10000, and web services must listen on `0.0.0.0`. [Render web service port rules](https://render.com/docs/web-services)
-6. Under **Environment**, add `QUIZ_ADMIN_PASSWORD` with a long, unique value. Keep it server-side; do not add `NEXT_PUBLIC_` to the variable name. Leave `QUIZ_JOIN_HOST` and `QUIZ_PUBLIC_ORIGIN` unset for the first deployment. [Render environment variables](https://render.com/docs/configure-environment-variables)
-7. Select **Create Web Service**. Wait for the build and deployment to finish, then open the generated `https://<service-name>.onrender.com` URL.
+1. Logga in på [Render-instrumentpanelen](https://dashboard.render.com/) och välj **New** → **Web Service**. Välj inte **Static Site**; den här appen behöver sina API-rutter och en live-server. [Renders guide för Next.js-driftsättning](https://render.com/docs/deploy-nextjs-app)
+2. Anslut ditt GitHub-konto, välj det här repositoriet och välj den pushade grenen.
+3. Ange ett tjänstnamn som `quizlet-demo`. Välj **Node** som språk, en närliggande tillgänglig region och instanstypen **Free**.
+4. Sätt **Build Command** till `npm ci && npm run build`.
+5. Sätt **Start Command** till `npm run start -- -H 0.0.0.0 -p 10000`. Renders standardport är 10000 och webbtjänster måste lyssna på `0.0.0.0`. [Renders portregler för webbtjänster](https://render.com/docs/web-services)
+6. Lägg till `QUIZ_ADMIN_PASSWORD` med ett långt, unikt värde under **Environment**. Behåll det på serversidan; lägg inte till `NEXT_PUBLIC_` i variabelnamnet. Lämna `QUIZ_JOIN_HOST` och `QUIZ_PUBLIC_ORIGIN` osatta vid första driftsättningen. [Renders miljövariabler](https://render.com/docs/configure-environment-variables)
+7. Välj **Create Web Service**. Vänta tills bygget och driftsättningen är klara och öppna sedan den genererade URL:en `https://<service-name>.onrender.com`.
 
-The app uses the public address in your browser when you create a room. It can also read proxy headers and Render's `RENDER_EXTERNAL_URL` as fallbacks, so quiz and poll QR codes should use your public HTTPS address without a hardcoded domain. [Render default environment variables](https://render.com/docs/environment-variables)
+Appen använder den publika adressen i din webbläsare när du skapar ett rum. Den kan också läsa proxyhuvuden och Renders `RENDER_EXTERNAL_URL` som reserv, så QR-koder för quiz och omröstningar bör använda din publika HTTPS-adress utan en hårdkodad domän. [Renders standardmiljövariabler](https://render.com/docs/environment-variables)
 
-## 3. Test the public demo
+## 3. Testa den publika demon
 
-1. Sign in with the password you entered in Render.
-2. Confirm that the **Networks Demo** and **CVPR Demo** quizzes appear on Home.
-3. Host a **new** quiz and check that its player link begins with the same public origin shown in your browser, followed by `/game/`.
-4. Open the link from a phone on **mobile data**. Join and submit an answer; check that the host screen updates.
-5. Create a poll, check that its link uses the same public origin and `/poll/`, submit from the phone, and check that its chart updates.
+1. Logga in med lösenordet du angav i Render.
+2. Bekräfta att quizen **Networks Demo** och **CVPR Demo** visas på Hem.
+3. Hosta ett **nytt** quiz och kontrollera att spelarlänken börjar med samma publika ursprung som visas i din webbläsare, följt av `/game/`.
+4. Öppna länken från en telefon på **mobildata**. Gå med och skicka ett svar; kontrollera att värdskärmen uppdateras.
+5. Skapa en omröstning, kontrollera att dess länk använder samma publika ursprung och `/poll/`, skicka in från telefonen och kontrollera att diagrammet uppdateras.
 
-If the QR code has an incorrect domain, set `QUIZ_PUBLIC_ORIGIN=https://<service-name>.onrender.com` in Render's **Environment** section and redeploy. Use your actual domain, including `https://`, without a path. If login fails, check the `QUIZ_ADMIN_PASSWORD` environment variable on the running service.
+Om QR-koden har fel domän, sätt `QUIZ_PUBLIC_ORIGIN=https://<service-name>.onrender.com` i Renders avsnitt **Environment** och driftsätt igen. Använd din faktiska domän, inklusive `https://`, utan sökväg. Om inloggningen misslyckas, kontrollera miljövariabeln `QUIZ_ADMIN_PASSWORD` på den körande tjänsten.
 
-## 4. Update quizzes and settings
+## 4. Uppdatera quiz och inställningar
 
-- Edit JSON files under `data/`, commit, and push to the deployed branch. Render rebuilds and redeploys the service on pushes from a connected repository. Do this between live sessions because a redeploy ends rooms stored in memory. [Render web service deployments](https://render.com/docs/web-services)
-- Quiz timing settings saved in the dashboard use the local `.quiz-settings.json` file. Render's free filesystem is temporary, so these settings reset after a restart, sleep, or redeploy. Set them again before a demo if needed. [Render free filesystem limits](https://render.com/docs/free)
-- Quiz and poll rooms close automatically one hour after creation **while the service remains running**.
+- Redigera JSON-filer under `data/`, committa och pusha till den driftsatta grenen. Render bygger om och driftsätter tjänsten vid pushar från ett anslutet repository. Gör detta mellan livesessioner eftersom en ny driftsättning avslutar rum som lagras i minnet. [Renders driftsättningar av webbtjänster](https://render.com/docs/web-services)
+- Quiztidsinställningar som sparas på instrumentpanelen använder den lokala filen `.quiz-settings.json`. Renders gratisfilsystem är temporärt, så de här inställningarna återställs efter omstart, vila eller ny driftsättning. Ställ in dem igen före en demo vid behov. [Renders gränser för gratisfilsystem](https://render.com/docs/free)
+- Quiz- och omröstningsrum stängs automatiskt en timme efter skapandet **så länge tjänsten fortsätter köra**.
 
-## Free-tier limits and other choices
+## Gränser för gratisnivån och andra alternativ
 
-- Render sleeps a free web service after **15 minutes without inbound HTTP requests or WebSocket messages**. This app uses server-sent events, whose heartbeats go **from the server to the browser**. Inference for this app: those heartbeats do not provide inbound traffic, so a quiet room can disappear before the app's one-hour limit. The first new request wakes the service, but its in-memory rooms are gone. Render can also restart a free service at other times. [Render free service behavior](https://render.com/docs/free)
-- For a demo that must stay available throughout a one-hour waiting period, [Northflank's Developer Sandbox](https://northflank.com/pricing) advertises two always-on free services. [Northflank says a payment method is required](https://northflank.com/docs/v1/application/billing/pricing-on-northflank), even on its free plan. It is a better fit for uninterrupted in-memory rooms if that requirement is acceptable.
-- Vercel can host the Next.js frontend, but this version's in-memory room maps and long-lived event streams do not fit its automatically scaled Functions without a shared data store and a revised realtime design. [Vercel Functions limits](https://vercel.com/docs/functions/limitations)
+- Render försätter en gratis webbtjänst i vila efter **15 minuter utan inkommande HTTP-förfrågningar eller WebSocket-meddelanden**. Den här appen använder server-sent events, vars heartbeats går **från servern till webbläsaren**. Slutsats för den här appen: de heartbeats ger ingen inkommande trafik, så ett tyst rum kan försvinna före appens gräns på en timme. Nästa nya förfrågan väcker tjänsten, men dess rum i minnet är borta. Render kan också starta om en gratistjänst vid andra tillfällen. [Renders beteende för gratistjänster](https://render.com/docs/free)
+- För en demo som måste vara tillgänglig under en hel timmes väntan annonserar [Northflanks Developer Sandbox](https://northflank.com/pricing) två alltid aktiva gratistjänster. [Northflank uppger att ett betalningsmedel krävs](https://northflank.com/docs/v1/application/billing/pricing-on-northflank), även på gratisplanen. Det passar bättre för oavbrutna rum i minnet om det kravet är acceptabelt.
+- Vercel kan vara värd för Next.js-frontenden, men den här versionens rumskartor i minnet och långlivade händelseströmmar passar inte dess automatiskt skalade funktioner utan ett delat datalager och en omarbetad realtidsdesign. [Begränsningar för Vercel Functions](https://vercel.com/docs/functions/limitations)
 
 ---

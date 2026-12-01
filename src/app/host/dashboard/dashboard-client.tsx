@@ -99,7 +99,7 @@ export default function DashboardClient({ quizzes, categories }: { quizzes: Quiz
       localStorage.setItem(`host:${game.id}`, game.hostToken)
       window.location.assign(`/host/game/${game.id}`)
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not start game')
+      setError(cause instanceof Error ? cause.message : 'Kunde inte starta spelet')
       setStarting(null)
     }
   }
@@ -116,42 +116,42 @@ export default function DashboardClient({ quizzes, categories }: { quizzes: Quiz
   const appearances = new Map(categories.map((category, position) => [category, appearanceForPosition(position)]))
 
   return <>
-    <section className="dashboard-overview animate-in" aria-label="Dashboard overview">
+    <section className="dashboard-overview animate-in"     aria-label="Panelöversikt">
       <div className="dashboard-greeting">
-        <p className="eyebrow">Admin dashboard</p>
-        <h1 className="mt-3 text-4xl font-extrabold tracking-[-.05em] sm:text-5xl">Welcome, <span className="gradient-text">admin.</span></h1>
+            <p className="eyebrow">Adminpanel</p>
+            <h1 className="mt-3 text-4xl font-extrabold tracking-[-.05em] sm:text-5xl">Välkommen, <span className="gradient-text">admin.</span></h1>
         <div className="dashboard-stats">
           <div className="dashboard-stat dashboard-stat-categories">
             <strong className="dashboard-stat-number">{categories.length}</strong>
-            <span className="dashboard-stat-label">Categories</span>
+            <span className="dashboard-stat-label">Kategorier</span>
           </div>
           <div className="dashboard-stat dashboard-stat-quizzes">
             <strong className="dashboard-stat-number">{quizzes.length}</strong>
-            <span className="dashboard-stat-label">Quizzes</span>
+            <span className="dashboard-stat-label">Quiz</span>
           </div>
         </div>
-        <p className="text-muted mt-5 max-w-lg leading-relaxed">Choose a category and quiz to open a room and invite your players.</p>
-        <Link className="btn-primary btn-success mt-6" href="/host/dashboard/polls/new">Create a poll <ArrowIcon /></Link>
+        <p className="text-muted mt-5 max-w-lg leading-relaxed">        Välj en kategori och ett quiz för att öppna ett rum och bjuda in dina spelare.</p>
+                <Link className="btn-primary btn-success mt-6" href="/host/dashboard/polls/new">Skapa en omröstning <ArrowIcon /></Link>
       </div>
     </section>
 
     <section className="mt-10 sm:mt-12" aria-labelledby="library-title">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">{selectedCategory === null ? 'Browse by category' : 'Quiz library'}</p>
+          <p className="eyebrow">{selectedCategory === null ?           'Bläddra bland kategorier' : 'Quizbibliotek'}</p>
           <h2 id="library-title" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-            {selectedCategory === null ? 'Quiz library' : categoryLabel(selectedCategory)}
+                      {selectedCategory === null ? 'Quizbibliotek' : categoryLabel(selectedCategory)}
           </h2>
         </div>
         {selectedCategory === null
-          ? <span className="text-muted text-sm">{quizzes.length} quizzes · {questionCount} questions ready to play</span>
+          ? <span className="text-muted text-sm">{quizzes.length} quiz · {questionCount} frågor redo att spelas</span>
           : <button className="btn-secondary library-back" type="button" onClick={() => { setSelectedCategory(null); setError('') }}>
-            <ArrowIcon /> Back to categories
+            <ArrowIcon /> Tillbaka till kategorier
           </button>}
       </div>
       {error && <p role="alert" className="notice mb-6">{error}</p>}
-      {selectedCategory === null ? <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4" aria-label="Quiz categories">
-        {categories.length === 0 && <div className="glass p-10 text-center text-muted md:col-span-2 lg:col-span-4">No categories yet. Add a folder inside data to get started.</div>}
+      {selectedCategory === null ? <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4"       aria-label="Quizkategorier">
+              {categories.length === 0 && <div className="glass p-10 text-center text-muted md:col-span-2 lg:col-span-4">Inga kategorier ännu. Lägg till en mapp i data för att komma igång.</div>}
         {categories.map((category, index) => {
           const count = quizCounts.get(category) ?? 0
           const appearance = appearances.get(category)!
@@ -164,25 +164,25 @@ export default function DashboardClient({ quizzes, categories }: { quizzes: Quiz
                   <span className="text-xl font-bold tracking-tight">{categoryLabel(category)}</span>
                   <span className="category-card-arrow"><ArrowIcon /></span>
                 </span>
-                <span className="category-card-count">{count} {count === 1 ? 'quiz' : 'quizzes'}</span>
+                <span className="category-card-count">{count} quiz</span>
               </span>
             </button>
           </Delay>
         })}
       </div> : <>
-        <p className="text-muted mb-6 text-sm">{visibleQuizzes.length} {visibleQuizzes.length === 1 ? 'quiz' : 'quizzes'} · {questionCount} questions</p>
-        {visibleQuizzes.length === 0 && <div className="glass p-10 text-center text-muted">No quizzes in this category yet.</div>}
-        <div className="quiz-list" aria-label={`${categoryLabel(selectedCategory)} quizzes`}>
+        <p className="text-muted mb-6 text-sm">        {visibleQuizzes.length} quiz · {questionCount} frågor</p>
+                {visibleQuizzes.length === 0 && <div className="glass p-10 text-center text-muted">Inga quiz i den här kategorin ännu.</div>}
+                <div className="quiz-list" aria-label={`${categoryLabel(selectedCategory)}-quiz`}>
           {visibleQuizzes.map((quiz, index) => <Delay key={quiz.id} index={index}>
             <article className="glass glass-hover quiz-list-item">
               <span className="quiz-list-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <div className="quiz-list-details">
                 <h3 className="text-xl font-bold tracking-tight">{quiz.name}</h3>
-                <p className="text-muted mt-2 text-sm leading-relaxed">{quiz.description || 'A new challenge for your players.'}</p>
-                <span className="quiz-question-count">{quiz.questionCount} {quiz.questionCount === 1 ? 'question' : 'questions'}</span>
+                <p className="text-muted mt-2 text-sm leading-relaxed">{quiz.description || 'En ny utmaning för dina spelare.'}</p>
+                <span className="quiz-question-count">{quiz.questionCount} {quiz.questionCount === 1 ? 'fråga' : 'frågor'}</span>
               </div>
               <button className="btn-primary btn-success quiz-list-action" disabled={starting !== null} onClick={() => startGame(quiz.id)}>
-                {starting === quiz.id ? 'Creating game...' : 'Host this quiz'} <ArrowIcon />
+                {starting === quiz.id ? 'Skapar spel...' : 'Anordna detta quiz'} <ArrowIcon />
               </button>
             </article>
           </Delay>)}

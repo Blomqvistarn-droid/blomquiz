@@ -74,15 +74,15 @@ export function visitorIdFromCookie(value: string | undefined): string | null {
 }
 
 export function createPoll(input: unknown, origin: string | null) {
-  if (typeof input !== 'object' || input === null || Array.isArray(input)) throw new Error('Poll details are required')
+  if (typeof input !== 'object' || input === null || Array.isArray(input)) throw new Error('Omröstningsuppgifter krävs')
   const { question, type, options } = input as Record<string, unknown>
   if (typeof question !== 'string' || !question.trim() || question.trim().length > 500) {
-    throw new Error('Poll question must be 1 to 500 characters')
+    throw new Error('Omröstningsfrågan måste vara 1 till 500 tecken')
   }
-  if (type !== 'multiple_choice') throw new Error('Unsupported poll type')
+  if (type !== 'multiple_choice') throw new Error('Omröstningstypen stöds inte')
   if (!Array.isArray(options) || options.length < 2 || options.length > 8 ||
       options.some((option) => typeof option !== 'string' || !option.trim() || option.trim().length > 200)) {
-    throw new Error('Add 2 to 8 options, each 1 to 200 characters')
+    throw new Error('Lägg till 2 till 8 alternativ, vart och ett på 1 till 200 tecken')
   }
   const now = Date.now()
   for (const [id, poll] of polls) {
@@ -101,7 +101,7 @@ export function createPoll(input: unknown, origin: string | null) {
     const code = String(1000 + ((firstCode - 1000 + offset) % 9000))
     if (!polls.has(code)) { id = code; break }
   }
-  if (!id) throw new Error('No poll codes are available')
+  if (!id) throw new Error('Inga omröstningskoder är tillgängliga')
   const poll: StoredPoll = {
     id, revision: 1, lastAccessedAt: now, expiresAt: now + POLL_MAX_AGE_MS,
     endedAt: null, endedAutomatically: false, closedAt: null,
@@ -174,9 +174,9 @@ function publish(poll: StoredPoll, audience: Audience) {
 
 export function submitPollVote(poll: StoredPoll, visitorId: string, optionId: string) {
   expirePollIfDue(poll)
-  if (poll.phase !== 'open') throw new Error('This poll has ended')
-  if (poll.votes.has(visitorId)) throw new Error('You already submitted this poll')
-  if (!poll.options.some((option) => option.id === optionId)) throw new Error('Choose a valid option')
+  if (poll.phase !== 'open') throw new Error('Den här omröstningen har avslutats')
+  if (poll.votes.has(visitorId)) throw new Error('Du har redan svarat på den här omröstningen')
+  if (!poll.options.some((option) => option.id === optionId)) throw new Error('Välj ett giltigt alternativ')
   poll.votes.set(visitorId, optionId)
   poll.revision += 1
   publish(poll, 'host')
@@ -184,7 +184,7 @@ export function submitPollVote(poll: StoredPoll, visitorId: string, optionId: st
 
 export function endPoll(poll: StoredPoll, automatically = false) {
   if (!automatically) expirePollIfDue(poll)
-  if (poll.phase !== 'open') throw new Error('This poll has already ended')
+  if (poll.phase !== 'open') throw new Error('Den här omröstningen har redan avslutats')
   clearExpiryTimer(poll)
   poll.phase = 'ended'
   poll.endedAt = Date.now()
@@ -194,7 +194,7 @@ export function endPoll(poll: StoredPoll, automatically = false) {
 }
 
 export function closePoll(poll: StoredPoll) {
-  if (poll.phase !== 'ended') throw new Error('End the poll before closing it')
+  if (poll.phase !== 'ended') throw new Error('Avsluta omröstningen innan du stänger den')
   clearExpiryTimer(poll)
   poll.hostToken = ''
   poll.closedAt = Date.now()

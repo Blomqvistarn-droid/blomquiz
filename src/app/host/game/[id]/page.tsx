@@ -20,7 +20,7 @@ export default function HostGame({ params }: { params: Promise<{ id: string }> }
     const savedToken = localStorage.getItem(`host:${id}`) ?? ''
     setHostToken(savedToken)
     if (!savedToken) {
-      setError('Host access is only available in the browser that created this game.')
+      setError('Värdåtkomst är endast tillgänglig i webbläsaren som skapade det här spelet.')
       return
     }
   }, [id, setError])
@@ -36,7 +36,7 @@ export default function HostGame({ params }: { params: Promise<{ id: string }> }
       applyView(result)
       setError('')
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not update game')
+      setError(cause instanceof Error ? cause.message : 'Kunde inte uppdatera spelet')
     }
   }
 
@@ -50,12 +50,12 @@ export default function HostGame({ params }: { params: Promise<{ id: string }> }
       })
       if (!response.ok) {
         const result = await response.json()
-        throw new Error(result.error || 'Could not close the session')
+        throw new Error(result.error || 'Kunde inte stänga sessionen')
       }
       localStorage.removeItem(`host:${id}`)
       window.location.assign('/host/dashboard')
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not close the session')
+      setError(cause instanceof Error ? cause.message : 'Kunde inte stänga sessionen')
       setClosing(false)
     }
   }
@@ -70,12 +70,12 @@ export default function HostGame({ params }: { params: Promise<{ id: string }> }
       })
       if (!response.ok) {
         const result = await response.json()
-        throw new Error(result.error || 'Could not cancel the quiz')
+        throw new Error(result.error || 'Kunde inte avbryta quizet')
       }
       localStorage.removeItem(`host:${id}`)
       window.location.assign('/host/dashboard')
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not cancel the quiz')
+      setError(cause instanceof Error ? cause.message : 'Kunde inte avbryta quizet')
       setCancelling(false)
     }
   }
@@ -83,26 +83,26 @@ export default function HostGame({ params }: { params: Promise<{ id: string }> }
   return <main className="app-shell">
     <div className="surface">
       <header className="container-game flex flex-wrap items-center justify-between gap-4 py-5 sm:py-7">
-        <Link href="/host/dashboard" aria-label="Back to quiz library"><Brand /></Link>
+        <Link href="/host/dashboard" aria-label="Tillbaka till quizbiblioteket"><Brand /></Link>
         <div className="flex items-center gap-3">
-          <StatPill accent="mint"><span className="live-dot" /> Host room</StatPill>
+          <StatPill accent="mint"><span className="live-dot" /> Värdrum</StatPill>
           <span className="text-muted hidden text-xs font-semibold sm:inline">#{id.slice(0, 8).toUpperCase()}</span>
         </div>
       </header>
       {error && <div className="container-game"><p role="alert" className="notice mb-5">{error}</p></div>}
       {!view && !error && <div className="container-game glass mt-8 flex min-h-72 flex-col items-center justify-center gap-5 text-center animate-in">
         <div className="flex gap-2"><span className="loading-dot" /><span className="loading-dot" /><span className="loading-dot" /></div>
-        <p className="text-muted">Preparing your room...</p>
+        <p className="text-muted">Förbereder ditt rum...</p>
       </div>}
       {view?.phase === 'lobby' && <Lobby participants={view.participants} gameId={id} quizName={view.quizName} defaultJoinUrl={view.joinUrl} onStart={() => act('start')} onCancel={cancelQuiz} cancelling={cancelling} />}
       {view?.phase === 'quiz' && <Quiz view={{ ...view, serverNow: now }} onAction={act} />}
       {view?.phase === 'result' && <Results view={view} onReturnHome={returnHome} closing={closing} />}
       {view?.phase === 'expired' && <div className="container-game flex min-h-[72vh] items-center justify-center pb-16">
         <section className="glass w-full max-w-xl px-7 py-12 text-center animate-in sm:px-12" role="status">
-          <p className="eyebrow">Room closed</p>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Quiz closed after one hour</h1>
-          <p className="text-muted mt-4">Start a new room from Home to keep playing.</p>
-          <Link href="/host/dashboard" onClick={() => localStorage.removeItem(`host:${id}`)} className="btn-primary mt-8 inline-flex">Return to home</Link>
+          <p className="eyebrow">          Rummet är stängt</p>
+                    <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Quizet stängdes efter en timme</h1>
+                    <p className="text-muted mt-4">Starta ett nytt rum från Hem för att fortsätta spela.</p>
+          <Link href="/host/dashboard" onClick={() => localStorage.removeItem(`host:${id}`)} className="btn-primary mt-8 inline-flex">Tillbaka till Hem</Link>
         </section>
       </div>}
     </div>
