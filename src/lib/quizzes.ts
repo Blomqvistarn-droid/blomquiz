@@ -42,7 +42,15 @@ export async function loadQuizzes(): Promise<QuizSet[]> {
       if (choices.filter((choice) => choice.is_correct).length !== 1) {
         throw new Error(`Fråga ${order + 1} i ${file} måste ha exakt ett rätt svarsalternativ`)
       }
-      return { id: `${order}`, order, body: question.body, choices }
+      const image = question.image
+      if (image !== undefined && (typeof image !== 'string' || !/^(\/media\/[^\s]+|https:\/\/[^\s]+)$/.test(image))) {
+        throw new Error(`Ogiltig bild i fråga ${order + 1} i ${file}: använd en sökväg som /media/bild.jpg eller en https-URL`)
+      }
+      const audio = question.audio
+      if (audio !== undefined && (typeof audio !== 'string' || !/^(\/media\/[^\s]+|https:\/\/[^\s]+)$/.test(audio))) {
+        throw new Error(`Ogiltigt ljud i fråga ${order + 1} i ${file}: använd en sökväg som /media/ljud.mp3 eller en https-URL`)
+      }
+      return { id: `${order}`, order, body: question.body, ...(image ? { image } : {}), ...(audio ? { audio } : {}), choices }
     })
     return {
       id: `${category}/${name.slice(0, -'.json'.length)}`,

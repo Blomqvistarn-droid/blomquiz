@@ -5,6 +5,7 @@
   "questions": [
     {
       "body": "Vad hjälper Hough-transformen till att upptäcka i en bild?",
+      "image": "https://kalleanka.se/app/uploads/kalle-vinjett.jpg",
       "choices": [
         { "body": "Linjer och andra geometriska former", "is_correct": true },
         { "body": "Ljudfrekvenser", "is_correct": false },

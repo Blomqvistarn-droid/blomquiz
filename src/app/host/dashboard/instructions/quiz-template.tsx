@@ -8,6 +8,8 @@ const template = `{
   "questions": [
     {
       "body": "your_question_body_1",
+      "image": "/media/your_image.jpg",
+      "audio": "/media/your_sound.mp3",
       "choices": [
         { "body": "your_choice_one", "is_correct": true },
         { "body": "your_choice_two", "is_correct": false },

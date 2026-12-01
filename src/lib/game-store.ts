@@ -396,7 +396,7 @@ export function playerView(game: StoredGame, player?: Player): PlayerGameView {
     choiceRevealMs: game.choiceRevealMs, answerTimeMs: game.answerTimeMs,
     isAnswerRevealed: game.isAnswerRevealed,
     question: question ? {
-      id: question.id, order: question.order, body: question.body,
+      id: question.id, order: question.order, body: question.body, image: question.image, audio: question.audio,
       choices: question.choices.map((choice) => game.isAnswerRevealed
         ? choice : { id: choice.id, body: choice.body }),
     } : null,

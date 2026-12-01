@@ -30,8 +30,8 @@ export default function Quiz({ view, onAction }: { view: HostGameView; onAction:
           <section className="glass p-6 sm:p-9" aria-labelledby="question-title">
             <span className="eyebrow">Fråga {String(view.questionIndex + 1).padStart(2, '0')}</span>
             <h2 id="question-title" className="mt-4 text-3xl font-bold leading-snug tracking-tight sm:text-[2.5rem]">{question.body}</h2>
-          </section>
-        </Delay>
+                        {question.image && <img src={question.image} alt="" className="mt-6 max-h-80 w-full rounded-xl object-contain" />}          </section>
+                                    {question.audio && <audio src={question.audio} controls preload="auto" className="mt-6 w-full" />}          </section>        </Delay>
         <div className="grid gap-3 sm:grid-cols-2" key={question.id}>
           {choicesVisible ? question.choices.map((choice, index) => {
             return <div key={choice.id} className={`choice-card choice-${index} animate-in ${view.isAnswerRevealed && choice.is_correct ? 'choice-correct' : ''} ${view.isAnswerRevealed && !choice.is_correct ? 'choice-dim' : ''}`} style={{ animationDelay: `${(index + 2) * 80}ms` }}>

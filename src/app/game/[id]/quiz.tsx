@@ -29,8 +29,8 @@ export default function Quiz({ view, selectedChoiceId, onAnswer }: {
     <section className="glass px-6 py-8 animate-in sm:px-9 sm:py-10" aria-labelledby="question-title">
       <span className="eyebrow">{view.isAnswerRevealed ? 'Granska svaret' : 'Välj ett svar'}</span>
       <h2 id="question-title" className="mt-4 text-3xl font-bold leading-snug tracking-tight sm:text-[2.5rem]">{question.body}</h2>
-      <div className="mt-7 flex items-center gap-3"><span className="text-muted whitespace-nowrap text-xs font-semibold">{view.isAnswerRevealed ? 'Svaret visas' : 'Tid kvar'}</span><CountdownBar key={question.id} elapsedMs={elapsed} durationMs={view.choiceRevealMs + view.answerTimeMs} paused={view.isAnswerRevealed} /></div>
-    </section>
+            {question.image && <img src={question.image} alt="" className="mt-6 max-h-72 w-full rounded-xl object-contain" />}      <div className="mt-7 flex items-center gap-3"><span className="text-muted whitespace-nowrap text-xs font-semibold">{view.isAnswerRevealed ? 'Svaret visas' : 'Tid kvar'}</span><CountdownBar key={question.id} elapsedMs={elapsed} durationMs={view.choiceRevealMs + view.answerTimeMs} paused={view.isAnswerRevealed} /></div>
+                  {question.audio && <audio src={question.audio} controls preload="auto" className="mt-6 w-full" />}      <div className="mt-7 flex items-center gap-3"><span className="text-muted whitespace-nowrap text-xs font-semibold">{view.isAnswerRevealed ? 'Svaret visas' : 'Tid kvar'}</span><CountdownBar key={question.id} elapsedMs={elapsed} durationMs={view.choiceRevealMs + view.answerTimeMs} paused={view.isAnswerRevealed} /></div>    </section>
 
     {!choicesVisible && !view.isAnswerRevealed && <div className="glass-soft mt-5 flex min-h-44 flex-col items-center justify-center text-center animate-in">
       <div className="flex gap-2 mb-4"><span className="loading-dot" /><span className="loading-dot" /><span className="loading-dot" /></div>
