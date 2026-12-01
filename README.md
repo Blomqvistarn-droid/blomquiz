@@ -1,4 +1,4 @@
-# Quizlet
+# Blomquiz
 
 Håll flerspelarquiz från JSON-filer i `data`, eller skapa en snabb liveomröstning. Deltagare går med via länk eller QR-kod och svarar på sina egna enheter.
 

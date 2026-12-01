@@ -44,7 +44,7 @@ export async function GET(request: Request, { params }: Context) {
       }
       unsubscribe = subscribeGame(game, (audience) => {
         if (host || audience === 'all') sendView()
-      })
+      }, host ? undefined : player?.id)
       request.signal.addEventListener('abort', close, { once: true })
       if (request.signal.aborted) {
         close()

@@ -3,11 +3,12 @@ import { randomBytes, randomInt, randomUUID } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { QuizSettings } from '@/lib/quiz-settings'
-import type { Answer, GamePhase, GameResult, HostGameView, Participant, PlayerGameView, QuizSet } from '@/types/game'
+import type { Answer, GamePhase, GameResult, HostGameView, Participant, PlayerGameView, QuizSet, Team, TeamAssignment } from '@/types/game'
+import { applyTeamAction, prepareTeamsForStart, teamForJoin, teamStandings, teamSummaries } from '@/lib/teams'
 
 type Player = Participant & { token: string }
 type GameAudience = 'host' | 'all'
-type StoredGame = {
+export type StoredGame = {
   id: string
   revision: number
   lastAccessedAt: number
@@ -23,6 +24,10 @@ type StoredGame = {
   autoplayAudio: boolean
   audioDelaySeconds: number
   saveSession: boolean
+  teamMode: boolean
+  teamAssignment: TeamAssignment
+  teams: Team[]
+  connections: Map<string, number>
   finalResults: GameResult[] | null
   completionPromise: Promise<void> | null
   phase: GamePhase
@@ -61,6 +66,10 @@ function ensureRealtimeState(game: StoredGame) {
   game.saveSession ??= true
   game.finalResults ??= null
   game.completionPromise ??= null
+  game.teamMode ??= false
+  game.teamAssignment ??= 'self'
+  game.teams ??= []
+  game.connections ??= new Map()
 }
 
 function clearExpiryTimer(game: StoredGame) {
@@ -135,6 +144,7 @@ export function createGame(quiz: QuizSet, origin: string | null, settings: QuizS
     questionIndex: 0, questionStartedAt: null, isAnswerRevealed: false,
     players: [], answers: [], answersByQuestion: new Map(),
     subscribers: new Set(), revealTimer: null, expiryTimer: null,
+    teamMode: false, teamAssignment: 'self', teams: [], connections: new Map(),
   }
   games.set(game.id, game)
   scheduleExpiry(game)
@@ -164,11 +174,13 @@ export function gameRevision(game: StoredGame) {
   return game.revision
 }
 
-export function subscribeGame(game: StoredGame, listener: (audience: GameAudience) => void) {
+export function subscribeGame(game: StoredGame, listener: (audience: GameAudience) => void, playerId?: string) {
   ensureRealtimeState(game)
   game.subscribers.add(listener)
+  if (playerId) changePresence(game, playerId, 1)
   return () => {
     game.subscribers.delete(listener)
+    if (playerId) changePresence(game, playerId, -1)
     game.lastAccessedAt = Date.now()
   }
 }
@@ -176,6 +188,16 @@ export function subscribeGame(game: StoredGame, listener: (audience: GameAudienc
 function publishGame(game: StoredGame, audience: GameAudience) {
   for (const subscriber of game.subscribers) {
     try { subscriber(audience) } catch { game.subscribers.delete(subscriber) }
+  }
+}
+
+function changePresence(game: StoredGame, playerId: string, delta: number) {
+  const count = Math.max(0, (game.connections.get(playerId) ?? 0) + delta)
+  if (count) game.connections.set(playerId, count)
+  else game.connections.delete(playerId)
+  if ((delta > 0 && count === 1) || (delta < 0 && count === 0)) {
+    game.revision += 1
+    publishGame(game, 'host')
   }
 }
 
@@ -229,7 +251,7 @@ export function cancelGame(game: StoredGame) {
   publishGame(game, 'all')
 }
 
-export function joinGame(game: StoredGame, nickname: string) {
+export function joinGame(game: StoredGame, nickname: string, teamId?: unknown) {
   expireGameIfDue(game)
   if (game.phase !== 'lobby') throw new Error(game.phase === 'cancelled' ? 'Det här quizet avbröts' : game.phase === 'expired' ? 'Det här quizet stängdes efter en timme' : 'Spelet har redan startat')
   const name = nickname.trim()
@@ -237,7 +259,8 @@ export function joinGame(game: StoredGame, nickname: string) {
   if (game.players.some((player) => player.nickname.toLowerCase() === name.toLowerCase())) {
     throw new Error('Det smeknamnet är redan taget')
   }
-  const player: Player = { id: randomUUID(), token: token(), nickname: name }
+  const assignedTeam = teamForJoin(game, teamId)
+  const player: Player = { id: randomUUID(), token: token(), nickname: name, teamId: assignedTeam }
   game.players.push(player)
   game.revision += 1
   publishGame(game, 'host')
@@ -312,6 +335,7 @@ export async function hostAction(game: StoredGame, action: string) {
   expireGameIfDue(game)
   updateTimedState(game)
   if (action === 'start' && game.phase === 'lobby') {
+    prepareTeamsForStart(game)
     game.phase = 'quiz'
     game.questionStartedAt = Date.now()
     game.revision += 1
@@ -388,6 +412,14 @@ export function submitAnswer(game: StoredGame, player: Player, choiceId: string)
   }
 }
 
+export function teamAction(game: StoredGame, body: Record<string, unknown>, player?: Player) {
+  expireGameIfDue(game)
+  if (game.phase !== 'lobby') throw new Error('Lag kan bara ändras i väntrummet')
+  applyTeamAction(game, body, player)
+  game.revision += 1
+  publishGame(game, 'all')
+}
+
 export function playerView(game: StoredGame, player?: Player): PlayerGameView {
   const question = game.phase === 'quiz' ? game.quiz.questions[game.questionIndex] : null
   const results = game.phase === 'result' && player ? gameResults(game) : null
@@ -411,6 +443,9 @@ export function playerView(game: StoredGame, player?: Player): PlayerGameView {
       totalScore: playerResult.totalScore,
       correctCount: playerResult.correctCount,
     } : null,
+    teamMode: game.teamMode,
+    teamInfo: game.teamMode ? { assignment: game.teamAssignment, teams: teamSummaries(game), standings: game.phase === 'lobby' ? [] : teamStandings(game) } : null,
+    myTeamId: player?.teamId ?? null,
   }
 }
 
@@ -440,11 +475,14 @@ export function hostView(game: StoredGame): HostGameView {
     questionStartedAt: game.questionStartedAt, isAnswerRevealed: game.isAnswerRevealed,
     choiceRevealMs: game.choiceRevealMs, answerTimeMs: game.answerTimeMs,
     participants: game.phase === 'result' && game.leaderboardVisibility === 'hide'
-      ? [] : game.players.map(({ id, nickname }) => ({ id, nickname })),
+      ? [] : game.players.map(({ id, nickname, teamId }) => ({ id, nickname, teamId: teamId ?? null })),
     answers: game.phase === 'result' ? [] : [...(game.answersByQuestion.get(currentQuestion.id)?.values() ?? [])],
     results,
     leaderboardVisibility: game.leaderboardVisibility,
     showDistribution: game.showDistribution, autoplayAudio: game.autoplayAudio, audioDelaySeconds: game.audioDelaySeconds,
     correctDistribution,
+    teamMode: game.teamMode,
+    teamInfo: game.teamMode ? { assignment: game.teamAssignment, teams: teamSummaries(game), standings: game.phase === 'lobby' ? [] : teamStandings(game) } : null,
+    connectedIds: game.players.filter((player) => (game.connections.get(player.id) ?? 0) > 0).map((player) => player.id),
   }
 }

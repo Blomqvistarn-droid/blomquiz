@@ -1,4 +1,4 @@
-import { authenticatePlayer, cancelGame, closeGame, gameRevision, getGame, hostAction, hostView, isHost, joinGame, playerView, SessionArchiveError, submitAnswer } from '@/lib/game-store'
+import { authenticatePlayer, cancelGame, closeGame, gameRevision, getGame, hostAction, hostView, isHost, joinGame, playerView, SessionArchiveError, submitAnswer, teamAction } from '@/lib/game-store'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,7 +22,20 @@ export async function POST(request: Request, { params }: Context) {
   const body = await request.json().catch(() => null)
   try {
     if (body?.action === 'join' && typeof body.nickname === 'string') {
-      return Response.json(joinGame(game, body.nickname), { status: 201 })
+      return Response.json(joinGame(game, body.nickname, body.teamId), { status: 201 })
+    }
+    if (typeof body?.action === 'string' && ['selectTeam', 'teamMode', 'teamAssignment', 'addTeam', 'autoTeams', 'removeTeam', 'assignPlayer', 'balanceTeams'].includes(body.action)) {
+      if (body.action === 'selectTeam') {
+        const player = authenticatePlayer(game, request.headers.get('x-player-id'), request.headers.get('x-player-token'))
+        if (!player) return Response.json({ error: 'Ogiltiga spelaruppgifter' }, { status: 403 })
+        teamAction(game, body, player)
+        return Response.json({ ok: true })
+      }
+      if (!isHost(game, request.headers.get('x-host-token'))) {
+        return Response.json({ error: 'Ogiltiga värduppgifter' }, { status: 403 })
+      }
+      teamAction(game, body)
+      return Response.json(hostView(game))
     }
     if (body?.action === 'answer' && typeof body.choiceId === 'string') {
       const player = authenticatePlayer(game, request.headers.get('x-player-id'), request.headers.get('x-player-token'))

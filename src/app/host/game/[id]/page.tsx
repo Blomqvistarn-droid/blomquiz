@@ -8,6 +8,7 @@ import type { HostGameView } from '@/types/game'
 import Lobby from './lobby'
 import Quiz from './quiz'
 import Results from './results'
+import { TeamSetup } from './team-setup'
 
 export default function HostGame({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params)
@@ -37,6 +38,21 @@ export default function HostGame({ params }: { params: Promise<{ id: string }> }
       setError('')
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Kunde inte uppdatera spelet')
+    }
+  }
+
+  const teamAct = async (body: Record<string, unknown>) => {
+    try {
+      const response = await fetch(`/api/games/${id}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-host-token': hostToken },
+        body: JSON.stringify(body),
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error)
+      applyView(result)
+      setError('')
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Kunde inte uppdatera lagen')
     }
   }
 
@@ -94,7 +110,7 @@ export default function HostGame({ params }: { params: Promise<{ id: string }> }
         <div className="flex gap-2"><span className="loading-dot" /><span className="loading-dot" /><span className="loading-dot" /></div>
         <p className="text-muted">Förbereder ditt rum...</p>
       </div>}
-      {view?.phase === 'lobby' && <Lobby participants={view.participants} gameId={id} quizName={view.quizName} defaultJoinUrl={view.joinUrl} onStart={() => act('start')} onCancel={cancelQuiz} cancelling={cancelling} />}
+      {view?.phase === 'lobby' && <><Lobby participants={view.participants} gameId={id} quizName={view.quizName} defaultJoinUrl={view.joinUrl} onStart={() => act('start')} onCancel={cancelQuiz} cancelling={cancelling} /><div className="container-game pb-16"><TeamSetup view={view} onTeam={teamAct} /></div></>}
       {view?.phase === 'quiz' && <Quiz view={{ ...view, serverNow: now }} onAction={act} />}
       {view?.phase === 'result' && <Results view={view} onReturnHome={returnHome} closing={closing} />}
       {view?.phase === 'expired' && <div className="container-game flex min-h-[72vh] items-center justify-center pb-16">

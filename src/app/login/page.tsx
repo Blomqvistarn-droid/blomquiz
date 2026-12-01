@@ -5,7 +5,7 @@ import { hasAdminSession } from '@/lib/admin-auth'
 import LoginForm from './login-form'
 
 export const metadata: Metadata = {
-  title: 'Administratörsinloggning · Quizlet',
+  title: 'Administratörsinloggning · Blomquiz',
   description: 'Logga in för att hantera och anordna quiz.',
 }
 

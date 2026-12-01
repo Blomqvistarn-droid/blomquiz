@@ -2,6 +2,8 @@ import { CountdownRing } from '@/components/countdown'
 import { QuestionAudio } from '@/components/question-audio'
 import { ArrowIcon, Delay, ProgressBar, StatPill } from '@/components/ui'
 import type { HostGameView } from '@/types/game'
+import { TeamStandings } from '@/components/team-standings'
+import { TeamPanel } from './team-panel'
 
 const symbols = ['◆', '●', '▲', '■']
 
@@ -46,6 +48,8 @@ export default function Quiz({ view, onAction }: { view: HostGameView; onAction:
                         <p className="text-muted mt-1 text-sm">Ge alla en stund att läsa frågan.</p>
           </div>}
         </div>
+        {view.teamInfo && view.isAnswerRevealed && <TeamStandings standings={view.teamInfo.standings} />}
+        {view.teamInfo && <TeamPanel view={view} />}
         {view.isAnswerRevealed && <section className="glass-soft distribution-card p-6 animate-in sm:p-8" aria-labelledby="distribution-title">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
             <div><p className="eyebrow">            Så svarade alla</p><h3 id="distribution-title" className="mt-2 text-xl font-bold">Svarsfördelning</h3></div>
