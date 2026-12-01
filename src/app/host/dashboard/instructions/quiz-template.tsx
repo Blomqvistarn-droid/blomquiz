@@ -8,6 +8,8 @@ const template = `{
   "questions": [
     {
       "body": "your_question_body_1",
+      "image": "/media/your_image.jpg",
+      "audio": "/media/your_sound.mp3",
       "choices": [
         { "body": "your_choice_one", "is_correct": true },
         { "body": "your_choice_two", "is_correct": false },
@@ -73,14 +75,14 @@ export function QuizTemplate() {
         selection?.removeAllRanges()
         selection?.addRange(range)
       }
-      setCopyHint('The JSON is selected. Press Ctrl+C or Cmd+C to copy it.')
+      setCopyHint('JSON-koden är markerad. Tryck Ctrl+C eller Cmd+C för att kopiera.')
     }
   }
 
   return <section className="glass overflow-hidden p-5 sm:p-7" aria-labelledby="quiz-template-title">
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-      <div><p className="eyebrow">Copy and edit</p><h2 id="quiz-template-title" className="mt-2 text-xl font-bold">quiz1.json</h2></div>
-      <button className="btn-secondary px-4 py-2 text-sm" type="button" onClick={copy} aria-live="polite">{copied ? 'Copied!' : 'Copy JSON'}</button>
+      <div><p className="eyebrow">Kopiera och redigera</p><h2 id="quiz-template-title" className="mt-2 text-xl font-bold">quiz1.json</h2></div>
+      <button className="btn-secondary px-4 py-2 text-sm" type="button" onClick={copy} aria-live="polite">{copied ? 'Kopierat!' : 'Kopiera JSON'}</button>
     </div>
     {copyHint && <p className="text-muted mb-4 text-sm" role="status">{copyHint}</p>}
     <pre className="quiz-template-code"><code ref={codeRef}>{template}</code></pre>

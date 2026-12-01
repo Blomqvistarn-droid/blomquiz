@@ -7,12 +7,12 @@ type Context = { params: Promise<{ id: string }> }
 
 export async function GET(request: NextRequest, { params }: Context) {
   const poll = getPoll((await params).id)
-  if (!poll) return Response.json({ error: 'Poll not found' }, { status: 404 })
+  if (!poll) return Response.json({ error: 'Omröstningen hittades inte' }, { status: 404 })
   const hostToken = request.headers.get('x-host-token')
   const host = isPollHost(poll, hostToken)
-  if (hostToken && !host) return Response.json({ error: 'Invalid host credentials' }, { status: 403 })
+  if (hostToken && !host) return Response.json({ error: 'Ogiltiga värduppgifter' }, { status: 403 })
   const visitorId = host ? null : visitorIdFromCookie(request.cookies.get(POLL_VISITOR_COOKIE)?.value)
-  if (!host && !visitorId) return Response.json({ error: 'Open the poll link again to join' }, { status: 403 })
+  if (!host && !visitorId) return Response.json({ error: 'Öppna omröstningslänken igen för att delta' }, { status: 403 })
 
   const encoder = new TextEncoder()
   let stop = () => {}

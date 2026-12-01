@@ -37,7 +37,7 @@ export function usePollView<T extends LivePollView>(id: string, role: 'host' | '
         const initial = await fetch(`/api/polls/${id}`, { headers, cache: 'no-store', signal: requestController.signal })
         if (!initial.ok) {
           const result = await initial.json().catch(() => ({}))
-          throw new Error(result.error || 'Could not find this poll')
+          throw new Error(result.error || 'Kunde inte hitta den här omröstningen')
         }
         const firstView = await initial.json() as T
         if (!active) return
@@ -49,7 +49,7 @@ export function usePollView<T extends LivePollView>(id: string, role: 'host' | '
         const response = await fetch(`/api/polls/${id}/events`, {
           headers, cache: 'no-store', signal: requestController.signal,
         })
-        if (!response.ok || !response.body) throw new Error('Could not connect to live poll updates')
+        if (!response.ok || !response.body) throw new Error('Kunde inte ansluta till liveuppdateringar för omröstningen')
         const reader = response.body.getReader()
         const decoder = new TextDecoder()
         let buffer = ''
@@ -57,7 +57,7 @@ export function usePollView<T extends LivePollView>(id: string, role: 'host' | '
           const { value, done } = await reader.read()
           if (done) break
           buffer += decoder.decode(value, { stream: true })
-          if (buffer.length > 1_000_000) throw new Error('Live update was too large')
+          if (buffer.length > 1_000_000) throw new Error('Liveuppdateringen var för stor')
           let end = buffer.indexOf('\n\n')
           while (end !== -1) {
             const frame = buffer.slice(0, end)
@@ -71,11 +71,11 @@ export function usePollView<T extends LivePollView>(id: string, role: 'host' | '
             end = buffer.indexOf('\n\n')
           }
         }
-        if (active && !document.hidden && !isEnded()) throw new Error('Live connection closed')
+        if (active && !document.hidden && !isEnded()) throw new Error('Liveanslutningen stängdes')
       } catch (cause) {
         if (active && !document.hidden && !isEnded() &&
             !(cause instanceof Error && cause.name === 'AbortError')) {
-          setError(cause instanceof Error ? cause.message : 'Could not connect to poll')
+          setError(cause instanceof Error ? cause.message : 'Kunde inte ansluta till omröstningen')
         }
       } finally {
         requestController.abort()

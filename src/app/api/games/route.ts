@@ -7,14 +7,14 @@ import { getQuizSettings } from '@/lib/quiz-settings'
 export const dynamic = 'force-dynamic'
 
 export async function POST(request: Request) {
-  if (!await hasAdminSession()) return Response.json({ error: 'Admin sign in required' }, { status: 401 })
+  if (!await hasAdminSession()) return Response.json({ error: 'Admin-inloggning krävs' }, { status: 401 })
   const body = await request.json().catch(() => null)
-  if (typeof body?.quizId !== 'string') return Response.json({ error: 'Quiz ID is required' }, { status: 400 })
+  if (typeof body?.quizId !== 'string') return Response.json({ error: 'Quiz-ID krävs' }, { status: 400 })
   const quiz = (await loadQuizzes()).find((item) => item.id === body.quizId)
-  if (!quiz) return Response.json({ error: 'Quiz not found' }, { status: 404 })
+  if (!quiz) return Response.json({ error: 'Quizet hittades inte' }, { status: 404 })
   try {
     return Response.json(createGame(quiz, joinOrigin(request), await getQuizSettings()), { status: 201 })
   } catch {
-    return Response.json({ error: 'Could not create game or read quiz settings' }, { status: 500 })
+    return Response.json({ error: 'Kunde inte skapa spelet eller läsa quizinställningarna' }, { status: 500 })
   }
 }

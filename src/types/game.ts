@@ -1,5 +1,5 @@
 export type Choice = { id: string; body: string; is_correct: boolean }
-export type Question = { id: string; order: number; body: string; choices: Choice[] }
+export type Question = { id: string; order: number; body: string; image?: string; audio?: string; choices: Choice[] }
 export type QuizSet = { id: string; name: string; description: string; questions: Question[] }
 export type QuizSummary = Pick<QuizSet, 'id' | 'name' | 'description'> & { questionCount: number }
 export type Participant = { id: string; nickname: string }
@@ -42,5 +42,7 @@ export type HostGameView = {
   results: GameResult[]
   leaderboardVisibility: LeaderboardVisibility
   showDistribution: boolean
+  autoplayAudio: boolean
+  audioDelaySeconds: number
   correctDistribution: number[]
 }

@@ -14,7 +14,7 @@ export default function CloseParticipantWindow() {
   }
 
   return <div className="mt-8 flex flex-col items-center gap-3">
-    <button className="btn-secondary min-w-36" type="button" onClick={close}>Close</button>
-    {needsManualClose && <p className="text-muted text-center text-sm" role="status">Your browser kept this tab open. You can close it manually.</p>}
+    <button className="btn-secondary min-w-36" type="button"     onClick={close}>Stäng</button>
+        {needsManualClose && <p className="text-muted text-center text-sm" role="status">Webbläsaren höll den här fliken öppen. Du kan stänga den manuellt.</p>}
   </div>
 }

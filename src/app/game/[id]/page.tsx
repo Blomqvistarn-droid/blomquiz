@@ -42,7 +42,7 @@ export default function PlayerGame({ params }: { params: Promise<{ id: string }>
       if (!response.ok) throw new Error(result.error)
       setView((current) => current ? { ...current, selectedChoiceId: choiceId } : current)
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not submit answer')
+      setError(cause instanceof Error ? cause.message : 'Kunde inte skicka svaret')
       setPendingChoice(null)
     }
   }
@@ -53,50 +53,50 @@ export default function PlayerGame({ params }: { params: Promise<{ id: string }>
     <div className="surface">
       <header className="container-game flex flex-wrap items-center justify-between gap-3 py-5 sm:py-7">
         <Brand />
-        <StatPill accent="cyan">Player view <span className="live-dot" /></StatPill>
+        <StatPill accent="cyan">Spelarvy <span className="live-dot" /></StatPill>
       </header>
       {error && <div className="container-game"><p role="alert" className="notice mb-5">{error}</p></div>}
       {!view && !error && <div className="container-game glass mt-8 flex min-h-72 flex-col items-center justify-center gap-5 text-center animate-in">
         <div className="flex gap-2"><span className="loading-dot" /><span className="loading-dot" /><span className="loading-dot" /></div>
-        <p className="text-muted">Finding your room...</p>
+        <p className="text-muted">Letar efter ditt rum...</p>
       </div>}
       {!player && view?.phase === 'lobby' && <Lobby gameId={id} onRegistered={register} />}
       {view?.phase === 'cancelled' && <div className="container-game flex min-h-[72vh] items-center justify-center pb-16">
         <section className="glass w-full max-w-xl px-7 py-12 text-center animate-in sm:px-12" role="status">
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[rgba(255,133,137,.2)] text-3xl text-[#ffb4b9]" aria-hidden="true">×</div>
-          <p className="eyebrow">Room closed</p>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Quiz cancelled</h1>
-          <p className="text-muted mt-4">Please scan the new QR code displayed by your host to join another quiz.</p>
+          <p className="eyebrow">          Rummet är stängt</p>
+                    <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Quizet avbröts</h1>
+                    <p className="text-muted mt-4">Skanna den nya QR-koden som din värd visar för att gå med i ett annat quiz.</p>
         </section>
       </div>}
       {view?.phase === 'expired' && <div className="container-game flex min-h-[72vh] items-center justify-center pb-16">
         <section className="glass w-full max-w-xl px-7 py-12 text-center animate-in sm:px-12" role="status">
-          <p className="eyebrow">Room closed</p>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Quiz closed after one hour</h1>
-          <p className="text-muted mt-4">Ask your host for a new link or QR code to join another quiz.</p>
+          <p className="eyebrow">          Rummet är stängt</p>
+                    <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Quizet stängdes efter en timme</h1>
+                    <p className="text-muted mt-4">Be din värd om en ny länk eller QR-kod för att gå med i ett annat quiz.</p>
           <CloseParticipantWindow />
         </section>
       </div>}
-      {!player && view?.phase !== 'lobby' && view?.phase !== 'cancelled' && view?.phase !== 'expired' && view && <div className="container-game glass mt-8 p-9 text-center animate-in"><h1 className="text-2xl font-bold">This game has already started.</h1><p className="text-muted mt-3">Ask the host to include you in the next one.</p></div>}
+      {!player && view?.phase !== 'lobby' && view?.phase !== 'cancelled' && view?.phase !== 'expired' && view && <div className="container-game glass mt-8 p-9 text-center animate-in"><h1 className="text-2xl font-bold">Spelet har redan startat.</h1><p className="text-muted mt-3">Be värden att ta med dig i nästa.</p></div>}
       {player && view?.phase === 'lobby' && <div className="container-game flex min-h-[72vh] items-center justify-center pb-16">
         <section className="glass w-full max-w-xl px-7 py-12 text-center animate-in sm:px-12">
           <div className="waiting-orbit mx-auto mb-8" aria-hidden="true"><span /></div>
-          <p className="eyebrow">You’re in</p>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Welcome, <span className="gradient-text">{player.nickname}.</span></h1>
-          <p className="text-muted mt-4">The host will start the quiz in a moment. Keep this screen open.</p>
-          <div className="glass-soft mt-8 p-4 text-sm text-[#d6def5]">{view.quizName} <span className="text-muted mx-2">·</span> Waiting room</div>
+          <p className="eyebrow">          Du är med</p>
+                    <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Välkommen, <span className="gradient-text">{player.nickname}.</span></h1>
+                    <p className="text-muted mt-4">Värden startar quizet om en stund. Låt den här skärmen vara öppen.</p>
+                    <div className="glass-soft mt-8 p-4 text-sm text-[#d6def5]">{view.quizName} <span className="text-muted mx-2">·</span> Väntrum</div>
         </section>
       </div>}
       {player && view?.phase === 'quiz' && view.question && <Quiz view={{ ...view, serverNow: now }} selectedChoiceId={selectedChoiceId} onAnswer={answer} />}
       {player && view?.phase === 'result' && <div className="container-game flex min-h-[72vh] items-center justify-center pb-16">
         <section className="glass w-full max-w-xl px-7 py-12 text-center animate-in sm:px-12">
           <div className="winner-crown mx-auto" aria-hidden="true">✦</div>
-          <p className="eyebrow mt-7">Game complete</p>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Session complete, <span className="gradient-text">{player.nickname}.</span></h1>
-          <p className="text-muted mt-4">Thanks for playing {view.quizName}.</p>
-          {view.result && <div className="mt-8 grid gap-3 sm:grid-cols-2" aria-label="Your quiz results">
-            <div className="glass-soft p-4"><strong className="block text-2xl font-extrabold tabular-nums text-[#ffe0a6]">{view.result.totalScore}</strong><span className="text-muted mt-1 block text-sm">Points</span></div>
-            <div className="glass-soft p-4"><strong className="block text-2xl font-extrabold tabular-nums text-[#6cf2a0]">{view.result.correctCount}/{view.questionCount}</strong><span className="text-muted mt-1 block text-sm">Correct</span></div>
+          <p className="eyebrow mt-7">          Spelet är slut</p>
+                    <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Sessionen är slut, <span className="gradient-text">{player.nickname}.</span></h1>
+                    <p className="text-muted mt-4">Tack för att du spelade {view.quizName}.</p>
+                    {view.result && <div className="mt-8 grid gap-3 sm:grid-cols-2" aria-label="Dina quizresultat">
+            <div className="glass-soft p-4"><strong className="block text-2xl font-extrabold tabular-nums text-[#ffe0a6]">{view.result.totalScore}</strong><span className="text-muted mt-1 block text-sm">Poäng</span></div>
+            <div className="glass-soft p-4"><strong className="block text-2xl font-extrabold tabular-nums text-[#6cf2a0]">{view.result.correctCount}/{view.questionCount}</strong><span className="text-muted mt-1 block text-sm">Rätt</span></div>
           </div>}
           <CloseParticipantWindow />
         </section>

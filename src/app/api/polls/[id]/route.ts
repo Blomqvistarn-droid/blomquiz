@@ -7,10 +7,10 @@ type Context = { params: Promise<{ id: string }> }
 
 export async function GET(request: NextRequest, { params }: Context) {
   const poll = getPoll((await params).id)
-  if (!poll) return NextResponse.json({ error: 'Poll not found' }, { status: 404 })
+  if (!poll) return NextResponse.json({ error: 'Omröstningen hittades inte' }, { status: 404 })
   const hostToken = request.headers.get('x-host-token')
   if (hostToken) {
-    if (!isPollHost(poll, hostToken)) return NextResponse.json({ error: 'Invalid host credentials' }, { status: 403 })
+    if (!isPollHost(poll, hostToken)) return NextResponse.json({ error: 'Ogiltiga värduppgifter' }, { status: 403 })
     return NextResponse.json(hostPollView(poll), { headers: { 'Cache-Control': 'no-store' } })
   }
   const visitorId = visitorIdFromCookie(request.cookies.get(POLL_VISITOR_COOKIE)?.value)
@@ -27,19 +27,19 @@ export async function GET(request: NextRequest, { params }: Context) {
 
 export async function POST(request: NextRequest, { params }: Context) {
   const poll = getPoll((await params).id)
-  if (!poll) return NextResponse.json({ error: 'Poll not found' }, { status: 404 })
+  if (!poll) return NextResponse.json({ error: 'Omröstningen hittades inte' }, { status: 404 })
   const body = await request.json().catch(() => null)
   try {
     if (body?.action === 'vote') {
       const visitorId = visitorIdFromCookie(request.cookies.get(POLL_VISITOR_COOKIE)?.value)
-      if (!visitorId) return NextResponse.json({ error: 'Open the poll link again to join' }, { status: 403 })
-      if (typeof body.optionId !== 'string') throw new Error('Choose an option')
+      if (!visitorId) return NextResponse.json({ error: 'Öppna omröstningslänken igen för att delta' }, { status: 403 })
+      if (typeof body.optionId !== 'string') throw new Error('Välj ett alternativ')
       submitPollVote(poll, visitorId, body.optionId)
       return NextResponse.json(playerPollView(poll, visitorId), { headers: { 'Cache-Control': 'no-store' } })
     }
     if (body?.action === 'end' || body?.action === 'close') {
       if (!isPollHost(poll, request.headers.get('x-host-token'))) {
-        return NextResponse.json({ error: 'Invalid host credentials' }, { status: 403 })
+        return NextResponse.json({ error: 'Ogiltiga värduppgifter' }, { status: 403 })
       }
       if (body.action === 'end') {
         endPoll(poll)
@@ -48,8 +48,8 @@ export async function POST(request: NextRequest, { params }: Context) {
       closePoll(poll)
       return NextResponse.json({ ok: true })
     }
-    return NextResponse.json({ error: 'Invalid action' }, { status: 400 })
+    return NextResponse.json({ error: 'Ogiltig åtgärd' }, { status: 400 })
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : 'Could not update poll' }, { status: 400 })
+    return NextResponse.json({ error: error instanceof Error ? error.message : 'Kunde inte uppdatera omröstningen' }, { status: 400 })
   }
 }

@@ -20,6 +20,8 @@ type StoredGame = {
   answerTimeMs: number
   leaderboardVisibility: QuizSettings['leaderboardVisibility']
   showDistribution: boolean
+  autoplayAudio: boolean
+  audioDelaySeconds: number
   saveSession: boolean
   finalResults: GameResult[] | null
   completionPromise: Promise<void> | null
@@ -53,6 +55,8 @@ function ensureRealtimeState(game: StoredGame) {
   game.expiresAt ??= game.lastAccessedAt + GAME_MAX_AGE_MS
   game.leaderboardVisibility ??= 'all'
   game.showDistribution ??= true
+  game.autoplayAudio ??= false
+  game.audioDelaySeconds ??= 0
   // Rooms created before this setting was added always archived results.
   game.saveSession ??= true
   game.finalResults ??= null
@@ -119,14 +123,14 @@ export function createGame(quiz: QuizSet, origin: string | null, settings: QuizS
       break
     }
   }
-  if (!id) throw new Error('No game codes are available')
+  if (!id) throw new Error('Inga spelkoder är tillgängliga')
 
   const game: StoredGame = {
     id, revision: 1, lastAccessedAt: now, closedAt: null, expiresAt: now + GAME_MAX_AGE_MS,
     joinUrl: origin ? `${origin}/game/${id}` : null,
     hostToken: token(), quiz: shuffledQuiz(quiz), choiceRevealMs: settings.choiceRevealSeconds * 1000,
     answerTimeMs: settings.answerTimeSeconds * 1000, leaderboardVisibility: settings.leaderboardVisibility,
-    showDistribution: settings.showDistribution, saveSession: settings.saveSession,
+    showDistribution: settings.showDistribution, autoplayAudio: settings.autoplayAudio, audioDelaySeconds: settings.audioDelaySeconds, saveSession: settings.saveSession,
     finalResults: null, completionPromise: null, phase: 'lobby',
     questionIndex: 0, questionStartedAt: null, isAnswerRevealed: false,
     players: [], answers: [], answersByQuestion: new Map(),
@@ -207,7 +211,7 @@ export function isHost(game: StoredGame, hostToken: string | null) {
 
 export function closeGame(game: StoredGame) {
   expireGameIfDue(game)
-  if (game.phase !== 'result') throw new Error('This session has not finished yet')
+  if (game.phase !== 'result') throw new Error('Den här sessionen har inte avslutats ännu')
   clearRevealTimer(game)
   clearExpiryTimer(game)
   game.subscribers.clear()
@@ -216,7 +220,7 @@ export function closeGame(game: StoredGame) {
 
 export function cancelGame(game: StoredGame) {
   expireGameIfDue(game)
-  if (game.phase !== 'lobby') throw new Error('Only a waiting room can be cancelled')
+  if (game.phase !== 'lobby') throw new Error('Endast ett väntrum kan avbrytas')
   clearRevealTimer(game)
   clearExpiryTimer(game)
   game.phase = 'cancelled'
@@ -227,11 +231,11 @@ export function cancelGame(game: StoredGame) {
 
 export function joinGame(game: StoredGame, nickname: string) {
   expireGameIfDue(game)
-  if (game.phase !== 'lobby') throw new Error(game.phase === 'cancelled' ? 'This quiz was cancelled' : game.phase === 'expired' ? 'This quiz closed after one hour' : 'This game has already started')
+  if (game.phase !== 'lobby') throw new Error(game.phase === 'cancelled' ? 'Det här quizet avbröts' : game.phase === 'expired' ? 'Det här quizet stängdes efter en timme' : 'Spelet har redan startat')
   const name = nickname.trim()
-  if (!name || name.length > 20) throw new Error('Nickname must be 1 to 20 characters')
+  if (!name || name.length > 20) throw new Error('Smeknamnet måste vara 1 till 20 tecken')
   if (game.players.some((player) => player.nickname.toLowerCase() === name.toLowerCase())) {
-    throw new Error('That nickname is already taken')
+    throw new Error('Det smeknamnet är redan taget')
   }
   const player: Player = { id: randomUUID(), token: token(), nickname: name }
   game.players.push(player)
@@ -263,7 +267,7 @@ function gameResults(game: StoredGame): GameResult[] {
 
 function safePathSegment(value: string): string {
   const segment = value.trim().replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').replace(/[. ]+$/g, '')
-  return segment && segment !== '..' ? segment : 'Untitled'
+  return segment && segment !== '..' ? segment : 'Namnlös'
 }
 
 function singleLine(value: string): string {
@@ -271,22 +275,22 @@ function singleLine(value: string): string {
 }
 
 async function archiveResults(game: StoredGame): Promise<void> {
-  const category = safePathSegment(game.quiz.id.split('/')[0] || 'Uncategorized')
+  const category = safePathSegment(game.quiz.id.split('/')[0] || 'Okategoriserad')
   const directory = path.join(process.cwd(), 'data', 'sessions', category, safePathSegment(game.quiz.name))
   const completedAt = new Date()
   const timestamp = completedAt.toISOString().replace(/:/g, '-')
   const questionCount = game.quiz.questions.length
   const rows = gameResults(game).map((result, index) =>
-    `${index + 1}. ${singleLine(result.nickname)} | ${result.totalScore} points | ${result.correctCount}/${questionCount} correct`)
+    `${index + 1}. ${singleLine(result.nickname)} |     ${result.totalScore} poäng | ${result.correctCount}/${questionCount} rätt`)
   const contents = [
     `Quiz: ${singleLine(game.quiz.name)}`,
-    `Category: ${singleLine(category)}`,
-    `Completed: ${completedAt.toISOString()}`,
-    `Questions: ${questionCount}`,
+        `Kategori: ${singleLine(category)}`,
+        `Avslutad: ${completedAt.toISOString()}`,
+        `Frågor: ${questionCount}`,
     '',
-    'Leaderboard (highest points first)',
+        'Resultattavla (flest poäng först)',
     ...rows,
-    ...(rows.length ? [] : ['No participants joined.']),
+        ...(rows.length ? [] : ['Inga deltagare anslöt.']),
     '',
   ].join('\n')
   await mkdir(directory, { recursive: true })
@@ -328,14 +332,14 @@ export async function hostAction(game: StoredGame, action: string) {
         if (!game.completionPromise) {
           game.completionPromise = archiveResults(game).catch(() => {
             game.completionPromise = null
-            throw new SessionArchiveError('Could not save the leaderboard. Check server storage and try again.')
+            throw new SessionArchiveError('Kunde inte spara resultattavlan. Kontrollera serverns lagring och försök igen.')
           })
         }
         await game.completionPromise
       }
       const currentPhase = currentGamePhase(game)
       if (currentPhase === 'result') return
-      if (currentPhase !== 'quiz') throw new Error('This room has closed')
+      if (currentPhase !== 'quiz') throw new Error('Det här rummet har stängts')
       game.phase = 'result'
     } else {
       game.questionIndex += 1
@@ -348,23 +352,23 @@ export async function hostAction(game: StoredGame, action: string) {
     publishGame(game, 'all')
     return
   }
-  throw new Error('Action is unavailable in the current game phase')
+  throw new Error('Åtgärden är inte tillgänglig i spelets nuvarande fas')
 }
 
 export function submitAnswer(game: StoredGame, player: Player, choiceId: string) {
   expireGameIfDue(game)
   updateTimedState(game)
   if (game.phase !== 'quiz' || game.isAnswerRevealed || game.questionStartedAt === null) {
-    throw new Error('This question is closed')
+    throw new Error('Den här frågan är stängd')
   }
   const elapsed = Date.now() - game.questionStartedAt - game.choiceRevealMs
-  if (elapsed < 0 || elapsed >= game.answerTimeMs) throw new Error('Choices are not open')
+  if (elapsed < 0 || elapsed >= game.answerTimeMs) throw new Error('Svarsalternativen är inte öppna')
   const question = game.quiz.questions[game.questionIndex]
   const choice = question.choices.find((item) => item.id === choiceId)
-  if (!choice) throw new Error('Invalid choice')
+  if (!choice) throw new Error('Ogiltigt svarsalternativ')
   let questionAnswers = game.answersByQuestion.get(question.id)
   if (questionAnswers?.has(player.id)) {
-    throw new Error('You already answered this question')
+    throw new Error('Du har redan svarat på den här frågan')
   }
   const score = choice.is_correct ? Math.max(0, 1000 - Math.round(elapsed / game.answerTimeMs * 1000)) : 0
   const answer = { participantId: player.id, questionId: question.id, choiceId, score }
@@ -396,7 +400,7 @@ export function playerView(game: StoredGame, player?: Player): PlayerGameView {
     choiceRevealMs: game.choiceRevealMs, answerTimeMs: game.answerTimeMs,
     isAnswerRevealed: game.isAnswerRevealed,
     question: question ? {
-      id: question.id, order: question.order, body: question.body,
+      id: question.id, order: question.order, body: question.body, image: question.image, audio: question.audio,
       choices: question.choices.map((choice) => game.isAnswerRevealed
         ? choice : { id: choice.id, body: choice.body }),
     } : null,
@@ -440,7 +444,7 @@ export function hostView(game: StoredGame): HostGameView {
     answers: game.phase === 'result' ? [] : [...(game.answersByQuestion.get(currentQuestion.id)?.values() ?? [])],
     results,
     leaderboardVisibility: game.leaderboardVisibility,
-    showDistribution: game.showDistribution,
+    showDistribution: game.showDistribution, autoplayAudio: game.autoplayAudio, audioDelaySeconds: game.audioDelaySeconds,
     correctDistribution,
   }
 }

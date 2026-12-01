@@ -7,7 +7,7 @@ type Context = { params: Promise<{ id: string }> }
 
 export async function GET(request: Request, { params }: Context) {
   const game = getGame((await params).id)
-  if (!game) return Response.json({ error: 'Game not found' }, { status: 404 })
+  if (!game) return Response.json({ error: 'Spelet hittades inte' }, { status: 404 })
 
   const hostToken = request.headers.get('x-host-token')
   const playerId = request.headers.get('x-player-id')
@@ -15,7 +15,7 @@ export async function GET(request: Request, { params }: Context) {
   const host = isHost(game, hostToken)
   const player = authenticatePlayer(game, playerId, playerToken)
   if ((hostToken && !host) || ((playerId || playerToken) && !player)) {
-    return Response.json({ error: 'Invalid credentials' }, { status: 403 })
+    return Response.json({ error: 'Ogiltiga uppgifter' }, { status: 403 })
   }
 
   const encoder = new TextEncoder()

@@ -21,7 +21,7 @@ export default function Lobby({ gameId, onRegistered }: {
       if (!response.ok) throw new Error(player.error)
       onRegistered(player)
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not join game')
+      setError(cause instanceof Error ? cause.message : 'Kunde inte gå med i spelet')
       setSending(false)
     }
   }
@@ -29,20 +29,20 @@ export default function Lobby({ gameId, onRegistered }: {
   return <div className="container-game flex min-h-[75vh] items-center justify-center pb-16">
     <div className="w-full max-w-md animate-in">
       <div className="mb-7 text-center">
-        <p className="eyebrow flex items-center justify-center gap-2"><SparkIcon className="h-4 w-4" /> Your game is waiting</p>
-        <h1 className="mt-3 text-4xl font-extrabold tracking-[-.055em] sm:text-5xl">Join the <span className="gradient-text">session.</span></h1>
-        <p className="text-muted mt-3">Choose a name to enter the room.</p>
+        <p className="eyebrow flex items-center justify-center gap-2"><SparkIcon className="h-4 w-4" />         Ditt spel väntar</p>
+               <h1 className="mt-3 text-4xl font-extrabold tracking-[-.055em] sm:text-5xl">Gå med i <span className="gradient-text">sessionen.</span></h1>
+               <p className="text-muted mt-3">Välj ett namn för att komma in i rummet.</p>
       </div>
       <form onSubmit={submit} className="glass p-7 sm:p-9">
-        <div className="glass-soft mb-7 flex items-center justify-between px-4 py-3 text-sm"><span className="text-muted">Room code</span><span className="font-mono font-bold tracking-widest text-[#cbbdff]">{gameId.slice(0, 8).toUpperCase()}</span></div>
-        <label htmlFor="nickname" className="label">Your nickname</label>
+        <div className="glass-soft mb-7 flex items-center justify-between px-4 py-3 text-sm"><span className="text-muted">Rumskod</span><span className="font-mono font-bold tracking-widest text-[#cbbdff]">{gameId.slice(0, 8).toUpperCase()}</span></div>
+        <label htmlFor="nickname" className="label">Ditt smeknamn</label>
         <input id="nickname" className="field text-lg" type="text" value={nickname}
-          onChange={(event) => setNickname(event.target.value)} placeholder="What should we call you?" maxLength={20} required autoComplete="nickname" />
-        <p className="text-muted mt-2 text-xs">Up to 20 characters. Make it yours.</p>
+          onChange={(event) => setNickname(event.target.value)} placeholder="Vad ska vi kalla dig?" maxLength={20} required autoComplete="nickname" />
+        <p className="text-muted mt-2 text-xs">Upp till 20 tecken. Gör det till ditt eget.</p>
         {error && <p role="alert" className="notice mt-5 text-sm">{error}</p>}
-        <button disabled={sending} className="btn-primary btn-success mt-7 w-full py-4">{sending ? 'Joining room...' : 'Join the game'} <ArrowIcon /></button>
+        <button disabled={sending} className="btn-primary btn-success mt-7 w-full py-4">{sending ? 'Går med i rummet...' : 'Gå med i spelet'} <ArrowIcon /></button>
       </form>
-      <p className="text-muted mt-5 text-center text-xs">The host will start once everyone is here.</p>
+      <p className="text-muted mt-5 text-center text-xs">Värden startar när alla är här.</p>
     </div>
   </div>
 }

@@ -25,7 +25,7 @@ export function CountdownBar({ elapsedMs, durationMs, paused }: {
 }) {
   const style = useCountdownStyle(elapsedMs, durationMs, paused)
   const remaining = Math.max(0, Math.min(100, (1 - elapsedMs / durationMs) * 100))
-  return <div className="progress-track countdown-track" role="progressbar" aria-valuenow={Math.round(remaining)} aria-valuemin={0} aria-valuemax={100} aria-label="Time remaining">
+  return <div className="progress-track countdown-track" role="progressbar" aria-valuenow={Math.round(remaining)} aria-valuemin={0} aria-valuemax={100} aria-label="Återstående tid">
     <span className="progress-fill countdown-fill" style={style} />
   </div>
 }

@@ -21,20 +21,20 @@ export default function LoginForm() {
       })
       if (!response.ok) {
         const result = await response.json()
-        throw new Error(result.error || 'Could not sign in')
+        throw new Error(result.error || 'Kunde inte logga in')
       }
       window.location.replace('/host/dashboard')
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not sign in')
+      setError(cause instanceof Error ? cause.message : 'Kunde inte logga in')
       setPassword('')
       setPending(false)
     }
   }
 
   return <form onSubmit={submit} className="mt-8">
-    <label htmlFor="admin-password" className="label">Password</label>
+    <label htmlFor="admin-password" className="label">Lösenord</label>
     <input id="admin-password" className="field w-full py-4" type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" autoFocus required />
     {error && <p className="notice mt-4" role="alert">{error}</p>}
-    <button className="btn-primary btn-success mt-6 w-full py-4" type="submit" disabled={pending}>{pending ? 'Signing in...' : 'Sign in'} <ArrowIcon /></button>
+    <button className="btn-primary btn-success mt-6 w-full py-4" type="submit" disabled={pending}>{pending ? 'Loggar in...' : 'Logga in'} <ArrowIcon /></button>
   </form>
 }

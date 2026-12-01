@@ -27,22 +27,30 @@ export async function loadQuizzes(): Promise<QuizSet[]> {
     const file = `data/${category}/${name}`
     const raw: unknown = JSON.parse(await readFile(path.join(dataDirectory, category, name), 'utf8'))
     if (!isRecord(raw) || typeof raw.name !== 'string' || !Array.isArray(raw.questions) || !raw.questions.length) {
-      throw new Error(`Invalid quiz in ${file}: expected name and nonempty questions`)
+      throw new Error(`Ogiltigt quiz i ${file}: förväntade name och icke-tomma questions`)
     }
     const questions = raw.questions.map((question: unknown, order: number) => {
       if (!isRecord(question) || typeof question.body !== 'string' || !Array.isArray(question.choices) || question.choices.length < 2 || question.choices.length > 4) {
-        throw new Error(`Invalid question ${order + 1} in ${file}`)
+        throw new Error(`Ogiltig fråga ${order + 1} i ${file}`)
       }
       const choices = question.choices.map((choice: unknown, index: number) => {
         if (!isRecord(choice) || typeof choice.body !== 'string' || typeof choice.is_correct !== 'boolean') {
-          throw new Error(`Invalid choice ${index + 1} of question ${order + 1} in ${file}`)
+          throw new Error(`Ogiltigt svarsalternativ ${index + 1} i fråga ${order + 1} i ${file}`)
         }
         return { id: `${order}-${index}`, body: choice.body, is_correct: choice.is_correct }
       })
       if (choices.filter((choice) => choice.is_correct).length !== 1) {
-        throw new Error(`Question ${order + 1} in ${file} must have exactly one correct choice`)
+        throw new Error(`Fråga ${order + 1} i ${file} måste ha exakt ett rätt svarsalternativ`)
       }
-      return { id: `${order}`, order, body: question.body, choices }
+      const image = question.image
+      if (image !== undefined && (typeof image !== 'string' || !/^(\/media\/[^\s]+|https:\/\/[^\s]+)$/.test(image))) {
+        throw new Error(`Ogiltig bild i fråga ${order + 1} i ${file}: använd en sökväg som /media/bild.jpg eller en https-URL`)
+      }
+      const audio = question.audio
+      if (audio !== undefined && (typeof audio !== 'string' || !/^(\/media\/[^\s]+|https:\/\/[^\s]+)$/.test(audio))) {
+        throw new Error(`Ogiltigt ljud i fråga ${order + 1} i ${file}: använd en sökväg som /media/ljud.mp3 eller en https-URL`)
+      }
+      return { id: `${order}`, order, body: question.body, ...(image ? { image } : {}), ...(audio ? { audio } : {}), choices }
     })
     return {
       id: `${category}/${name.slice(0, -'.json'.length)}`,

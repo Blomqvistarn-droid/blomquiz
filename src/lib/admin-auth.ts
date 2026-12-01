@@ -27,7 +27,7 @@ function signature(payload: string, password: string) {
 
 export function createAdminSession() {
   const password = adminPassword()
-  if (!password) throw new Error('Admin password is not configured')
+  if (!password) throw new Error('Admin-lösenordet är inte konfigurerat')
   const payload = `${Math.floor(Date.now() / 1000) + ADMIN_SESSION_SECONDS}.${randomBytes(16).toString('base64url')}`
   return `${payload}.${signature(payload, password)}`
 }
