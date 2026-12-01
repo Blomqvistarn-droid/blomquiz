@@ -5,11 +5,11 @@ export function Brand({ compact = false }: { compact?: boolean }) {
     <span className="brand-lockup">
       <span className="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" fill="none" role="presentation">
-          <path d="M16 3.5 28.5 16 16 28.5 3.5 16 16 3.5Z" stroke="currentColor" strokeWidth="1.5" />
-          <path d="m11 16 3.4 3.4L21 12.8" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <g stroke="currentColor" strokeWidth="1.5" fill="none"><ellipse cx="16" cy="8.5" rx="3.6" ry="5.2" /><ellipse cx="16" cy="8.5" rx="3.6" ry="5.2" transform="rotate(72 16 16)" /><ellipse cx="16" cy="8.5" rx="3.6" ry="5.2" transform="rotate(144 16 16)" /><ellipse cx="16" cy="8.5" rx="3.6" ry="5.2" transform="rotate(216 16 16)" /><ellipse cx="16" cy="8.5" rx="3.6" ry="5.2" transform="rotate(288 16 16)" /></g>
+          <circle cx="16" cy="16" r="3.2" fill="currentColor" />
         </svg>
       </span>
-      {!compact && <span className="brand-name">Quiz<span>let</span></span>}
+      {!compact && <span className="brand-name">Blom<span>quiz</span></span>}
     </span>
   )
 }

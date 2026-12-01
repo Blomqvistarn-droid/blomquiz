@@ -1,4 +1,4 @@
-# Driftsätt en gratis Quizlet-demo på Render
+# Driftsätt en gratis Blomquiz-demo på Render
 
 Render kan köra hela den här Next.js-appen som en Node.js-**webbtjänst** med en publik HTTPS-URL. Gratisplanen kräver inget betalkort och inkluderar 750 gratis instanstimmar per arbetsyta och månad. Tjänsten går i vila efter 15 minuter utan inkommande trafik; den begränsningen är viktig eftersom appen lagrar live-rum i serverminnet. [Renders gränser för gratistjänster](https://render.com/docs/free) · [Översikt över Renders gratisnivå](https://render.com/articles/platforms-with-a-real-free-tier-for-developers-in-2026)
 
@@ -14,7 +14,7 @@ Render kan köra hela den här Next.js-appen som en Node.js-**webbtjänst** med 
    ```sh
    git add -A
    git diff --cached --stat
-   git commit -m "Prepare Quizlet cloud demo"
+   git commit -m "Prepare Blomquiz cloud demo"
    git push origin HEAD
    ```
 
