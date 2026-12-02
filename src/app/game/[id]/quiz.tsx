@@ -2,11 +2,13 @@ import { CountdownBar } from '@/components/countdown'
 import { ProgressBar, StatPill } from '@/components/ui'
 import type { PlayerGameView } from '@/types/game'
 import { TeamStandings } from '@/components/team-standings'
+import { LiveLeaderboard } from '@/components/live-leaderboard'
 
 const symbols = ['◆', '●', '▲', '■']
 
-export default function Quiz({ view, selectedChoiceId, onAnswer }: {
+export default function Quiz({ view, playerId, selectedChoiceId, onAnswer }: {
   view: PlayerGameView
+  playerId: string
   selectedChoiceId: string | null
   onAnswer: (choiceId: string) => void
 }) {
@@ -70,6 +72,7 @@ export default function Quiz({ view, selectedChoiceId, onAnswer }: {
         <div><strong className="block text-lg">{selectedIsCorrect ? 'Rätt' : selectedChoiceId ? 'Fel' : 'Tiden är slut'}</strong><p className="mt-1 text-sm font-medium opacity-80">Värden går snart vidare till nästa fråga.</p></div>
       </div>
       {view.teamInfo && <div className="mt-5"><TeamStandings standings={view.teamInfo.standings} myTeamId={view.myTeamId} /></div>}
+      {view.leaderboard.length > 0 && <div className="mt-5"><LiveLeaderboard entries={view.leaderboard} myId={playerId} total={view.playerCount} /></div>}
     </>}
   </div>
 }

@@ -3,7 +3,7 @@ import { randomBytes, randomInt, randomUUID } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { QuizSettings } from '@/lib/quiz-settings'
-import type { Answer, GamePhase, GameResult, HostGameView, Participant, PlayerGameView, QuizSet, Team, TeamAssignment } from '@/types/game'
+import type { Answer, GamePhase, GameResult, HostGameView, LeaderboardEntry, Participant, PlayerGameView, QuizSet, Team, TeamAssignment } from '@/types/game'
 import { applyTeamAction, prepareTeamsForStart, teamForJoin, teamStandings, teamSummaries } from '@/lib/teams'
 
 type Player = Participant & { token: string }
@@ -272,7 +272,26 @@ export function authenticatePlayer(game: StoredGame, id: string | null, playerTo
 }
 
 function gameResults(game: StoredGame): GameResult[] {
-  if (game.finalResults) return game.finalResults
+  if (!game.finalResults) game.finalResults = computeResults(game)
+  return game.finalResults
+}
+
+function visibleLimit(game: StoredGame, total: number): number {
+  const v = game.leaderboardVisibility
+  return v === 'hide' ? 0 : v === 'top1' ? 1 : v === 'top3' ? 3 : v === 'top10' ? 10 : total
+}
+
+function liveLeaderboard(game: StoredGame, player?: Player): LeaderboardEntry[] {
+  if (game.phase !== 'quiz' || !game.isAnswerRevealed) return []
+  const ranked = computeResults(game).map((result, index) => ({ ...result, rank: index + 1 }))
+  const limit = visibleLimit(game, ranked.length)
+  if (limit === 0) return []
+  const top = ranked.slice(0, limit)
+  const mine = player ? ranked.find((entry) => entry.id === player.id) : undefined
+  return mine && !top.includes(mine) ? [...top, mine] : top
+}
+
+function computeResults(game: StoredGame): GameResult[] {
   const totals = new Map(game.players.map((player) => [player.id, { points: 0, correct: 0 }]))
   const questions = new Map(game.quiz.questions.map((question) => [question.id, question]))
   for (const answer of game.answers) {
@@ -282,10 +301,9 @@ function gameResults(game: StoredGame): GameResult[] {
     const choice = questions.get(answer.questionId)?.choices.find((item) => item.id === answer.choiceId)
     if (choice?.is_correct) total.correct += 1
   }
-  game.finalResults = game.players.map(({ id, nickname }) => ({
+  return game.players.map(({ id, nickname }) => ({
     id, nickname, totalScore: totals.get(id)?.points ?? 0, correctCount: totals.get(id)?.correct ?? 0,
   })).sort((a, b) => b.totalScore - a.totalScore || b.correctCount - a.correctCount || a.nickname.localeCompare(b.nickname))
-  return game.finalResults
 }
 
 function safePathSegment(value: string): string {
@@ -446,6 +464,8 @@ export function playerView(game: StoredGame, player?: Player): PlayerGameView {
     teamMode: game.teamMode,
     teamInfo: game.teamMode ? { assignment: game.teamAssignment, teams: teamSummaries(game), standings: game.phase === 'lobby' ? [] : teamStandings(game) } : null,
     myTeamId: player?.teamId ?? null,
+    leaderboard: liveLeaderboard(game, player),
+    playerCount: game.players.length,
   }
 }
 
@@ -483,6 +503,7 @@ export function hostView(game: StoredGame): HostGameView {
     correctDistribution,
     teamMode: game.teamMode,
     teamInfo: game.teamMode ? { assignment: game.teamAssignment, teams: teamSummaries(game), standings: game.phase === 'lobby' ? [] : teamStandings(game) } : null,
+    leaderboard: liveLeaderboard(game),
     connectedIds: game.players.filter((player) => (game.connections.get(player.id) ?? 0) > 0).map((player) => player.id),
   }
 }

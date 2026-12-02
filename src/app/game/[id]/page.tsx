@@ -90,7 +90,7 @@ export default function PlayerGame({ params }: { params: Promise<{ id: string }>
                     <div className="glass-soft mt-8 p-4 text-sm text-[#d6def5]">{view.quizName} <span className="text-muted mx-2">·</span> Väntrum</div>
         </section>
       </div>}
-      {player && view?.phase === 'quiz' && view.question && <Quiz view={{ ...view, serverNow: now }} selectedChoiceId={selectedChoiceId} onAnswer={answer} />}
+      {player && view?.phase === 'quiz' && view.question && <Quiz view={{ ...view, serverNow: now }} playerId={player.id} selectedChoiceId={selectedChoiceId} onAnswer={answer} />}
       {player && view?.phase === 'result' && <div className="container-game flex min-h-[72vh] items-center justify-center pb-16">
         <section className="glass w-full max-w-xl px-7 py-12 text-center animate-in sm:px-12">
           <div className="winner-crown mx-auto" aria-hidden="true">✦</div>
