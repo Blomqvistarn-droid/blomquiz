@@ -10,6 +10,7 @@ export type TeamStanding = TeamSummary & { rank: number; totalScore: number; ave
 export type TeamInfo = { assignment: TeamAssignment; teams: TeamSummary[]; standings: TeamStanding[] }
 export type Answer = { participantId: string; questionId: string; choiceId: string; score: number }
 export type GameResult = Participant & { totalScore: number; correctCount: number }
+export type LeaderboardEntry = GameResult & { rank: number }
 export type PlayerResult = { totalScore: number; correctCount: number }
 export type LeaderboardVisibility = 'hide' | 'top1' | 'top3' | 'top10' | 'all'
 export type GamePhase = 'lobby' | 'quiz' | 'result' | 'cancelled' | 'expired'
@@ -31,6 +32,8 @@ export type PlayerGameView = {
   teamMode: boolean
   teamInfo: TeamInfo | null
   myTeamId: string | null
+  leaderboard: LeaderboardEntry[]
+  playerCount: number
 }
 export type HostGameView = {
   revision: number
@@ -55,5 +58,6 @@ export type HostGameView = {
   correctDistribution: number[]
   teamMode: boolean
   teamInfo: TeamInfo | null
+  leaderboard: LeaderboardEntry[]
   connectedIds: string[]
 }

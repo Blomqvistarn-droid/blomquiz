@@ -3,6 +3,7 @@ import { QuestionAudio } from '@/components/question-audio'
 import { ArrowIcon, Delay, ProgressBar, StatPill } from '@/components/ui'
 import type { HostGameView } from '@/types/game'
 import { TeamStandings } from '@/components/team-standings'
+import { LiveLeaderboard } from '@/components/live-leaderboard'
 import { TeamPanel } from './team-panel'
 
 const symbols = ['◆', '●', '▲', '■']
@@ -49,6 +50,7 @@ export default function Quiz({ view, onAction }: { view: HostGameView; onAction:
           </div>}
         </div>
         {view.teamInfo && view.isAnswerRevealed && <TeamStandings standings={view.teamInfo.standings} />}
+        {view.isAnswerRevealed && <LiveLeaderboard entries={view.leaderboard} total={view.participants.length} />}
         {view.teamInfo && <TeamPanel view={view} />}
         {view.isAnswerRevealed && <section className="glass-soft distribution-card p-6 animate-in sm:p-8" aria-labelledby="distribution-title">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
