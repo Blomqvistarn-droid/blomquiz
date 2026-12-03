@@ -4,12 +4,12 @@
   "description": "Ett quiz om vad du kan om julen",
   "questions": [
     {
-      "body": "Vilket protokoll översätter ett domännamn till en IP-adress?",
+      "body": "Från viket land kommer jultomten?",
       "choices": [
-        { "body": "DNS", "is_correct": true },
-        { "body": "HTTP", "is_correct": false },
-        { "body": "SSH", "is_correct": false },
-        { "body": "SMTP", "is_correct": false }
+        { "body": "Tyskland", "is_correct": true },
+        { "body": "Sverige", "is_correct": false },
+        { "body": "Norge", "is_correct": false },
+        { "body": "Indonesien", "is_correct": false }
       ]
     },
     {
