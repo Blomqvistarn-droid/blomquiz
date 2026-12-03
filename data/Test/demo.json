@@ -1,54 +1,80 @@
 {
   "name": "CVPR Demo",
   "type": "Easy Quiz",
-  "description": "Grundläggande Hough-linjedetektion och HOG-deskriptorer",
+  {
+  "title": "Quiz om riksdagsvalet och regeringsbildningen",
+  "description": "Sju frågor om demokrati, riksdagsval och hur Sverige får en regering.",
   "questions": [
     {
-      "body": "Vad hjälper Hough-transformen till att upptäcka i en bild?",
-      "image": "https://kalleanka.se/app/uploads/kalle-vinjett.jpg",
+      "body": "Hur många ledamöter sitter i Sveriges riksdag?",
+      "image": "",
       "choices": [
-        { "body": "Linjer och andra geometriska former", "is_correct": true },
-        { "body": "Ljudfrekvenser", "is_correct": false },
-        { "body": "Filbehörigheter", "is_correct": false },
-        { "body": "Nätverksadresser", "is_correct": false }
+        { "body": "299", "is_correct": false },
+        { "body": "349", "is_correct": true },
+        { "body": "399", "is_correct": false },
+        { "body": "449", "is_correct": false }
       ]
     },
     {
-      "body": "Vilken bildinformation används vanligtvis som indata till Hough-linjedetektion?",
-      "audio": "/media/test.wav",
+      "body": "Hur ofta hålls ordinarie riksdagsval i Sverige?",
+      "image": "",
       "choices": [
-        { "body": "Kantpixlar", "is_correct": true },
-        { "body": "Ljudsampel", "is_correct": false },
-        { "body": "Bildfilnamn", "is_correct": false },
-        { "body": "Tangentbordshändelser", "is_correct": false }
+        { "body": "Vart tredje år", "is_correct": false },
+        { "body": "Vart fjärde år", "is_correct": true },
+        { "body": "Vart femte år", "is_correct": false },
+        { "body": "Vart sjätte år", "is_correct": false }
       ]
     },
     {
-      "body": "Vad indikerar en topp i röstningsrummet vid Hough-linjedetektion?",
+      "body": "Hur stor andel av rösterna i hela landet behöver ett parti normalt få för att komma in i riksdagen?",
+      "image": "",
       "choices": [
-        { "body": "En sannolik linje i bilden", "is_correct": true },
-        { "body": "Bildens bredd", "is_correct": false },
-        { "body": "Antalet färger", "is_correct": false },
-        { "body": "En saknad pixel", "is_correct": false }
+        { "body": "2 procent", "is_correct": false },
+        { "body": "4 procent", "is_correct": true },
+        { "body": "5 procent", "is_correct": false },
+        { "body": "10 procent", "is_correct": false }
       ]
     },
     {
-      "body": "Vad står HOG för?",
+      "body": "Vem föreslår en ny statsminister för riksdagen?",
+      "image": "",
       "choices": [
-        { "body": "Histogram of Oriented Gradients (histogram över orienterade gradienter)", "is_correct": true },
-        { "body": "History of Optical Geometry", "is_correct": false },
-        { "body": "High Output Graphics", "is_correct": false },
-        { "body": "Horizontal Object Grid", "is_correct": false }
+        { "body": "Kungen", "is_correct": false },
+        { "body": "Riksdagens talman", "is_correct": true },
+        { "body": "Den avgående statsministern", "is_correct": false },
+        { "body": "Valmyndigheten", "is_correct": false }
       ]
     },
     {
-      "body": "Vad sammanfattar en HOG-deskriptor i ett litet bildområde?",
+      "body": "Hur många riksdagsledamöter måste rösta nej för att stoppa ett förslag till statsminister?",
+      "image": "",
       "choices": [
-        { "body": "Riktningarna på intensitetsförändringar", "is_correct": true },
-        { "body": "Filens skapandedatum", "is_correct": false },
-        { "body": "Kameramärket", "is_correct": false },
-        { "body": "Bildens nätverksplats", "is_correct": false }
+        { "body": "100", "is_correct": false },
+        { "body": "150", "is_correct": false },
+        { "body": "175", "is_correct": true },
+        { "body": "200", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilket parti fick flest röster i riksdagsvalet 2026?",
+      "image": "",
+      "choices": [
+        { "body": "Moderaterna", "is_correct": false },
+        { "body": "Sverigedemokraterna", "is_correct": false },
+        { "body": "Socialdemokraterna", "is_correct": true },
+        { "body": "Centerpartiet", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad händer om riksdagen säger nej till talmannens fyra förslag till statsminister?",
+      "image": "",
+      "choices": [
+        { "body": "Kungen utser statsminister", "is_correct": false },
+        { "body": "Den tidigare regeringen sitter kvar i fyra år", "is_correct": false },
+        { "body": "Extra val ska hållas inom tre månader", "is_correct": true },
+        { "body": "Det största partiet får automatiskt bilda regering", "is_correct": false }
       ]
     }
   ]
 }
+
