@@ -1,0 +1,189 @@
+{
+  "name": "Julfestduellen 2026",
+  "type": "Easy Quiz",
+  "description": "20 blandade frågor om Karlskoga, kommunen, film, jul och allt däremellan.",
+  "questions": [
+    {
+      "body": "Vilken film innehåller den berömda repliken 'I'll be back'?",
+      "choices": [
+        { "body": "Rambo", "is_correct": false },
+        { "body": "Terminator", "is_correct": true },
+        { "body": "Die Hard", "is_correct": false },
+        { "body": "Rocky", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilket är kommunens högsta beslutande organ?",
+      "choices": [
+        { "body": "Kommunstyrelsen", "is_correct": false },
+        { "body": "Kommunfullmäktige", "is_correct": true },
+        { "body": "Kommundirektören", "is_correct": false },
+        { "body": "Kommunledningskontoret", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilket år hade filmen Ensam hemma premiär?",
+      "choices": [
+        { "body": "1985", "is_correct": false },
+        { "body": "1990", "is_correct": true },
+        { "body": "1995", "is_correct": false },
+        { "body": "2000", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken av följande verksamheter ansvarar samhällsbyggnads- och servicenämnden för?",
+      "choices": [
+        { "body": "Gymnasieskolans betyg", "is_correct": false },
+        { "body": "Kommunens fordonsförsörjning", "is_correct": true },
+        { "body": "Socialtjänstens biståndsbeslut", "is_correct": false },
+        { "body": "Kommunens valadministration", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad heter renen med den röda mulen?",
+      "choices": [
+        { "body": "Rudolf", "is_correct": true },
+        { "body": "Ragnar", "is_correct": false },
+        { "body": "Roger", "is_correct": false },
+        { "body": "Roffe", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad heter herrgården i Karlskoga där Alfred Nobel bodde?",
+      "image": "https://www.nobelprize.org/images/68352-large-2x.jpg",
+      "choices": [
+        { "body": "Lunedet", "is_correct": false },
+        { "body": "Björkborn", "is_correct": true },
+        { "body": "Valåsen", "is_correct": false },
+        { "body": "Boforsgården", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken artist sjunger originalversionen av Last Christmas?",
+      "choices": [
+        { "body": "Michael Jackson", "is_correct": false },
+        { "body": "Wham!", "is_correct": true },
+        { "body": "Queen", "is_correct": false },
+        { "body": "ABBA", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad reglerar en kommunal delegationsordning?",
+      "choices": [
+        { "body": "Vilka som får fatta vissa beslut på nämndens vägnar", "is_correct": true },
+        { "body": "Vilka som får semester först", "is_correct": false },
+        { "body": "Hur kommunens budget fördelas mellan nämnder", "is_correct": false },
+        { "body": "Vilka politiska partier som får delta i nämnden", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad heter huvudpersonen i filmen Titanic som spelas av Leonardo DiCaprio?",
+      "choices": [
+        { "body": "Jack Dawson", "is_correct": true },
+        { "body": "James Cameron", "is_correct": false },
+        { "body": "John Smith", "is_correct": false },
+        { "body": "Jake Sully", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken nämnd ansvarar enligt Karlskogas reglemente för kommunal renhållning?",
+      "choices": [
+        { "body": "Socialnämnden", "is_correct": false },
+        { "body": "Kommunstyrelsen", "is_correct": false },
+        { "body": "Samhällsbyggnads- och servicenämnden", "is_correct": true },
+        { "body": "Kultur- och föreningsnämnden", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken av följande ingredienser ingår traditionellt i Janssons frestelse?",
+      "choices": [
+        { "body": "Lax", "is_correct": false },
+        { "body": "Ansjovis", "is_correct": true },
+        { "body": "Sill i tomatsås", "is_correct": false },
+        { "body": "Tonfisk", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad heter dokumentet som anger en kommunal nämnds ansvarsområden?",
+      "choices": [
+        { "body": "Arbetsmiljöplan", "is_correct": false },
+        { "body": "Reglemente", "is_correct": true },
+        { "body": "Verksamhetsberättelse", "is_correct": false },
+        { "body": "Attestlista", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken färg har ljussablarna som Darth Vader vanligtvis använder i Star Wars?",
+      "choices": [
+        { "body": "Blå", "is_correct": false },
+        { "body": "Grön", "is_correct": false },
+        { "body": "Röd", "is_correct": true },
+        { "body": "Lila", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken verksamhet inom samhällsbyggnad och service arbetar bland annat med vinterväghållning?",
+      "choices": [
+        { "body": "Kostverksamheten", "is_correct": false },
+        { "body": "Gata och verkstad", "is_correct": true },
+        { "body": "Geodata", "is_correct": false },
+        { "body": "Lokalvården", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Hur många minuter är det på ett dygn?",
+      "choices": [
+        { "body": "1 200", "is_correct": false },
+        { "body": "1 440", "is_correct": true },
+        { "body": "1 600", "is_correct": false },
+        { "body": "2 400", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilket av följande ansvar ligger hos kommunstyrelsen och inte samhällsbyggnads- och servicenämnden i Karlskoga?",
+      "choices": [
+        { "body": "Förvaltning av parker", "is_correct": false },
+        { "body": "Samordning av kommunens översiktsplan", "is_correct": true },
+        { "body": "Kommunal fordonsförsörjning", "is_correct": false },
+        { "body": "Drift av kommunala fastigheter", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilket land brukar förknippas med traditionen att gömma en mandel i julgröten?",
+      "choices": [
+        { "body": "Sverige", "is_correct": true },
+        { "body": "Japan", "is_correct": false },
+        { "body": "Mexiko", "is_correct": false },
+        { "body": "Australien", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilket av följande är ett av samhällsbyggnads- och serviceförvaltningens ledord?",
+      "choices": [
+        { "body": "Förvalta", "is_correct": false },
+        { "body": "Förbättra", "is_correct": true },
+        { "body": "Försvara", "is_correct": false },
+        { "body": "Förhandla", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken skådespelare spelar huvudrollen som Kevin i Ensam hemma?",
+      "choices": [
+        { "body": "Daniel Radcliffe", "is_correct": false },
+        { "body": "Macaulay Culkin", "is_correct": true },
+        { "body": "Elijah Wood", "is_correct": false },
+        { "body": "Leonardo DiCaprio", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Sista frågan! Vad är det viktigaste att komma ihåg efter en julfest?",
+      "image": "https://isorepublic.com/wp-content/uploads/2018/11/isorepublic-popcorn-xmas-1.jpg",
+      "choices": [
+        { "body": "Att kontrollera mejlen", "is_correct": false },
+        { "body": "Att boka nästa möte", "is_correct": false },
+        { "body": "Att ha roligt tillsammans", "is_correct": true },
+        { "body": "Att skriva en tjänsteskrivelse", "is_correct": false }
+      ]
+    }
+  ]
+}
