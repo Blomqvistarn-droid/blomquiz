@@ -5,7 +5,7 @@
   "questions": [
     {
       "body": "Hur många ledamöter sitter i Sveriges riksdag?",
-      "image": "",
+      "image": "https://kalleanka.se/app/uploads/kalle-vinjett.jpg",
       "choices": [
         { "body": "299", "is_correct": false },
         { "body": "349", "is_correct": true },
