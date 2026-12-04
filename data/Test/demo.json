@@ -1,8 +1,6 @@
 {
-  "name": "CVPR Demo",
+  "name": "Riksdagsvalet och regeringsbildningen",
   "type": "Easy Quiz",
-  {
-  "title": "Quiz om riksdagsvalet och regeringsbildningen",
   "description": "Sju frågor om demokrati, riksdagsval och hur Sverige får en regering.",
   "questions": [
     {
