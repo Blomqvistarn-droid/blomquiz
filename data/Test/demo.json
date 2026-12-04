@@ -15,8 +15,7 @@
     },
     {
       "body": "Hur ofta hålls ordinarie riksdagsval i Sverige?",
-      "image": "",
-      "choices": [
+            "choices": [
         { "body": "Vart tredje år", "is_correct": false },
         { "body": "Vart fjärde år", "is_correct": true },
         { "body": "Vart femte år", "is_correct": false },
@@ -25,8 +24,7 @@
     },
     {
       "body": "Hur stor andel av rösterna i hela landet behöver ett parti normalt få för att komma in i riksdagen?",
-      "image": "",
-      "choices": [
+           "choices": [
         { "body": "2 procent", "is_correct": false },
         { "body": "4 procent", "is_correct": true },
         { "body": "5 procent", "is_correct": false },
@@ -35,8 +33,7 @@
     },
     {
       "body": "Vem föreslår en ny statsminister för riksdagen?",
-      "image": "",
-      "choices": [
+            "choices": [
         { "body": "Kungen", "is_correct": false },
         { "body": "Riksdagens talman", "is_correct": true },
         { "body": "Den avgående statsministern", "is_correct": false },
@@ -45,8 +42,7 @@
     },
     {
       "body": "Hur många riksdagsledamöter måste rösta nej för att stoppa ett förslag till statsminister?",
-      "image": "",
-      "choices": [
+            "choices": [
         { "body": "100", "is_correct": false },
         { "body": "150", "is_correct": false },
         { "body": "175", "is_correct": true },
@@ -55,8 +51,7 @@
     },
     {
       "body": "Vilket parti fick flest röster i riksdagsvalet 2026?",
-      "image": "",
-      "choices": [
+           "choices": [
         { "body": "Moderaterna", "is_correct": false },
         { "body": "Sverigedemokraterna", "is_correct": false },
         { "body": "Socialdemokraterna", "is_correct": true },
@@ -65,8 +60,7 @@
     },
     {
       "body": "Vad händer om riksdagen säger nej till talmannens fyra förslag till statsminister?",
-      "image": "",
-      "choices": [
+           "choices": [
         { "body": "Kungen utser statsminister", "is_correct": false },
         { "body": "Den tidigare regeringen sitter kvar i fyra år", "is_correct": false },
         { "body": "Extra val ska hållas inom tre månader", "is_correct": true },
