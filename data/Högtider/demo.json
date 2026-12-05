@@ -14,12 +14,13 @@
       ]
     },
     {
-      "body": "Vilken enhet vidarebefordrar paket mellan olika nätverk?",
+      "body": "Vem är det här?",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIjmnlKGxC7y0ipLn6DR-xZ6o6FaGPEx9fOVjcjeWM0m-VLDzg9wbX5MaDTo-Ixb80hqOUzI6msPbGIBcTKzm_4Ov9KatcIaTFcL_3rvdYZg&s=10",
       "choices": [
-        { "body": "Router", "is_correct": true },
-        { "body": "Skärm", "is_correct": false },
-        { "body": "Tangentbord", "is_correct": false },
-        { "body": "Skrivare", "is_correct": false }
+        { "body": "Benjamin Syrsa", "is_correct": true },
+        { "body": "Grodan Boll", "is_correct": false },
+        { "body": "Kalle Stropp", "is_correct": false },
+        { "body": "He-man", "is_correct": false }
       ]
     },
     {
