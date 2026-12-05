@@ -1,0 +1,234 @@
+{
+  "name": "Nerja 2026 – Den stora semesterkampen",
+  "type": "Easy Quiz",
+  "description": "25 roliga frågor om vår sommarsemester i Nerja! Vem minns mest, barnen eller de vuxna?",
+  "questions": [
+    {
+      "body": "Vilket land ligger Nerja i?",
+      "choices": [
+        { "body": "Italien", "is_correct": false },
+        { "body": "Spanien", "is_correct": true },
+        { "body": "Portugal", "is_correct": false },
+        { "body": "Grekland", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vart är vi nu?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796469000/20260917_180102.jpg",
+      "choices": [
+        { "body": "Verandan", "is_correct": false },
+        { "body": "Farstun", "is_correct": false },
+        { "body": "Balkongen", "is_correct": true },
+        { "body": "Vestibulen", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad beställde Amelia för pizza i Västerås?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796469000/20260917_180102.jpg",
+      "choices": [
+        { "body": "Vesuvio", "is_correct": false },
+        { "body": "Margertitha", "is_correct": true },
+        { "body": "Capricciosa", "is_correct": false },
+        { "body": "Kebabtallrik", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad betyder det spanska ordet 'hola'?",
+      "choices": [
+        { "body": "Tack", "is_correct": false },
+        { "body": "Hej", "is_correct": true },
+        { "body": "Glass", "is_correct": false },
+        { "body": "Hejdå", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad heter den berömda utsiktsplatsen mitt i Nerja?",
+      "choices": [
+        { "body": "Balcón de Europa", "is_correct": true },
+        { "body": "Torre Eiffel", "is_correct": false },
+        { "body": "Plaza del Sol", "is_correct": false },
+        { "body": "Castillo del Mar", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad betyder 'helado' på spanska?",
+      "choices": [
+        { "body": "Hamburgare", "is_correct": false },
+        { "body": "Glass", "is_correct": true },
+        { "body": "Strand", "is_correct": false },
+        { "body": "Vatten", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken av dessa maträtter kommer från Spanien?",
+      "choices": [
+        { "body": "Sushi", "is_correct": false },
+        { "body": "Tacos", "is_correct": false },
+        { "body": "Paella", "is_correct": true },
+        { "body": "Fish and chips", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad betyder 'gracias'?",
+      "choices": [
+        { "body": "Ursäkta", "is_correct": false },
+        { "body": "God morgon", "is_correct": false },
+        { "body": "Tack", "is_correct": true },
+        { "body": "Jag är hungrig", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken färg har den spanska flaggan?",
+      "choices": [
+        { "body": "Blå och vit", "is_correct": false },
+        { "body": "Röd och gul", "is_correct": true },
+        { "body": "Grön och vit", "is_correct": false },
+        { "body": "Röd och blå", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad heter den stora och berömda grottan utanför Nerja?",
+      "choices": [
+        { "body": "Cueva de Nerja", "is_correct": true },
+        { "body": "Cueva del Dragón", "is_correct": false },
+        { "body": "Cueva de Madrid", "is_correct": false },
+        { "body": "Cueva del Sol", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad betyder 'la playa'?",
+      "choices": [
+        { "body": "Poolen", "is_correct": false },
+        { "body": "Stranden", "is_correct": true },
+        { "body": "Restaurangen", "is_correct": false },
+        { "body": "Flygplatsen", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken stad ligger närmast Nerja av dessa?",
+      "choices": [
+        { "body": "Barcelona", "is_correct": false },
+        { "body": "Madrid", "is_correct": false },
+        { "body": "Málaga", "is_correct": true },
+        { "body": "Valencia", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad betyder 'una cerveza'?",
+      "choices": [
+        { "body": "En glass", "is_correct": false },
+        { "body": "En öl", "is_correct": true },
+        { "body": "En pizza", "is_correct": false },
+        { "body": "En läsk", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken av dessa är en känd strand i Nerja?",
+      "choices": [
+        { "body": "Burriana", "is_correct": true },
+        { "body": "Copacabana", "is_correct": false },
+        { "body": "Bondi Beach", "is_correct": false },
+        { "body": "Waikiki", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad betyder 'hace calor' på spanska?",
+      "choices": [
+        { "body": "Det regnar", "is_correct": false },
+        { "body": "Det är kallt", "is_correct": false },
+        { "body": "Det är varmt", "is_correct": true },
+        { "body": "Jag är trött", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad heter Spaniens huvudstad?",
+      "choices": [
+        { "body": "Barcelona", "is_correct": false },
+        { "body": "Sevilla", "is_correct": false },
+        { "body": "Málaga", "is_correct": false },
+        { "body": "Madrid", "is_correct": true }
+      ]
+    },
+    {
+      "body": "Vad är churros?",
+      "choices": [
+        { "body": "En sorts fisk", "is_correct": false },
+        { "body": "Friterade degstänger", "is_correct": true },
+        { "body": "En spansk dans", "is_correct": false },
+        { "body": "En sorts ost", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad betyder 'agua'?",
+      "choices": [
+        { "body": "Sol", "is_correct": false },
+        { "body": "Vatten", "is_correct": true },
+        { "body": "Sand", "is_correct": false },
+        { "body": "Glass", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken bergskedja ligger nära Nerja?",
+      "choices": [
+        { "body": "Alperna", "is_correct": false },
+        { "body": "Himalaya", "is_correct": false },
+        { "body": "Sierra Almijara", "is_correct": true },
+        { "body": "Anderna", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad betyder 'hasta luego'?",
+      "choices": [
+        { "body": "Vi ses senare", "is_correct": true },
+        { "body": "Jag vill ha glass", "is_correct": false },
+        { "body": "Var ligger stranden?", "is_correct": false },
+        { "body": "God natt", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilket av dessa djur kan man se i Medelhavet?",
+      "choices": [
+        { "body": "Isbjörn", "is_correct": false },
+        { "body": "Delfin", "is_correct": true },
+        { "body": "Pingvin", "is_correct": false },
+        { "body": "Flodhäst", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad betyder 'por favor'?",
+      "choices": [
+        { "body": "Skynda dig", "is_correct": false },
+        { "body": "Snälla / är du snäll", "is_correct": true },
+        { "body": "Jag är mätt", "is_correct": false },
+        { "body": "God morgon", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad är tapas?",
+      "choices": [
+        { "body": "Små maträtter", "is_correct": true },
+        { "body": "En spansk glass", "is_correct": false },
+        { "body": "En sorts badbyxor", "is_correct": false },
+        { "body": "En spansk läsk", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad heter den spanska valutan?",
+      "choices": [
+        { "body": "Pesetas", "is_correct": false },
+        { "body": "Dollar", "is_correct": false },
+        { "body": "Euro", "is_correct": true },
+        { "body": "Pund", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad betyder 'buenas noches'?",
+      "choices": [
+        { "body": "God morgon", "is_correct": false },
+        { "body": "God kväll / god natt", "is_correct": true },
+        { "body": "Trevlig resa", "is_correct": false },
+        { "body": "Tack så mycket", "is_correct": false }
+      ]
+    }
+  ]
+}
