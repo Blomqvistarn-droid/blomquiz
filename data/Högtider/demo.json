@@ -5,6 +5,7 @@
   "questions": [
     {
       "body": "Från viket land kommer jultomten?",
+      "image": "https://media.posterstore.com/site_images/6aa1728777a036dfa53049f5_1411420228_PS66235-8%281%29.jpg"
       "choices": [
         { "body": "Tyskland", "is_correct": true },
         { "body": "Sverige", "is_correct": false },
