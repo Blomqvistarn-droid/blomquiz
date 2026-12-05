@@ -1,7 +1,7 @@
 {
-  "name": "Nerja 2026 – Den stora semesterkampen",
+  "name": "Nerja 2026",
   "type": "Easy Quiz",
-  "description": "25 roliga frågor om vår sommarsemester i Nerja! Vem minns mest, barnen eller de vuxna?",
+  "description": "Ett test om vad du minns du från vår sommarsemester i Nerja!",
   "questions": [
     {
       "body": "Vilket land ligger Nerja i?",
@@ -43,12 +43,13 @@
       ]
     },
     {
-      "body": "Vad heter den berömda utsiktsplatsen mitt i Nerja?",
+      "body": "Vad beställde Micke som var "sisådär"",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796468981/IMG-20260918-WA0001.jpg",
       "choices": [
-        { "body": "Balcón de Europa", "is_correct": true },
-        { "body": "Torre Eiffel", "is_correct": false },
-        { "body": "Plaza del Sol", "is_correct": false },
-        { "body": "Castillo del Mar", "is_correct": false }
+        { "body": "Lammspett", "is_correct": true },
+        { "body": "Grillad svärdfisk", "is_correct": false },
+        { "body": "Paella", "is_correct": false },
+        { "body": "Brynta sniglar", "is_correct": false }
       ]
     },
     {
