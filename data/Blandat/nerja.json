@@ -24,7 +24,7 @@
     },
     {
       "body": "Vad beställde Amelia för pizza i Västerås?",
-      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796469000/20260917_180102.jpg",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796468982/IMG-20260912-WA0009.jpg",
       "choices": [
         { "body": "Vesuvio", "is_correct": false },
         { "body": "Margertitha", "is_correct": true },
@@ -33,12 +33,13 @@
       ]
     },
     {
-      "body": "Vad betyder det spanska ordet 'hola'?",
+      "body": "Vad hette fyllkärringarna på planet?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796468991/IMG-20260912-WA0018.jpg",
       "choices": [
-        { "body": "Tack", "is_correct": false },
-        { "body": "Hej", "is_correct": true },
-        { "body": "Glass", "is_correct": false },
-        { "body": "Hejdå", "is_correct": false }
+        { "body": "Gullan och Beata", "is_correct": false },
+        { "body": "Martina och Bettan", "is_correct": true },
+        { "body": "Mimmi och Titti", "is_correct": false },
+        { "body": "Kärran och Rosita", "is_correct": false }
       ]
     },
     {
