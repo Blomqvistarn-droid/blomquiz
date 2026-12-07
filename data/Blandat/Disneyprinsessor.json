@@ -1,0 +1,64 @@
+{
+  "name": "Disneyprinsessor",
+  "type": "Easy Quiz",
+  "description": "Sex frågor om Disneyprinsessornas högtidsfirande.",
+  "questions": [
+    {
+      "body": "Merida och hennes familj är redo för sin högtidsmiddag. Vad heter Meridas pappa?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796629286/0a2c442d-89e3-45ac-9a6d-77a051ba4057.png",
+      "choices": [
+        { "body": "Fergus", "is_correct": true },
+        { "body": "Elinor", "is_correct": false },
+        { "body": "Triton", "is_correct": false },
+        { "body": "Eric", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Rapunzel målar och dekorerar sitt torn med gran och presenter. Snabbt! Vilket djur är Pascal?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796629353/51e20282-1242-4cb5-8a8d-35f4592f4f62.png",
+      "choices": [
+        { "body": "En groda", "is_correct": false },
+        { "body": "En kameleont", "is_correct": true },
+        { "body": "En fågel", "is_correct": false },
+        { "body": "En katt", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Ariel ser fram emot att fira vinterhögtiderna med familj och vänner. Vilka två av hennes vänner är en krabba och en fisk?",
+      "choices": [
+        { "body": "Sebastian och Flounder", "is_correct": true },
+        { "body": "Sebastian och Skuttle", "is_correct": false },
+        { "body": "Flounder och Skuttle", "is_correct": false },
+        { "body": "Flounder och Louis", "is_correct": false }
+      ]
+    },
+    {
+      "body": "En mistel hänger över Askungen och prinsen. Enligt traditionen kommer de att ...",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796629476/8bc2bb9a-5ce0-4b07-b290-bbb6c38942f1.png",
+      "choices": [
+        { "body": "dansa", "is_correct": false },
+        { "body": "kyssas", "is_correct": true },
+        { "body": "skratta", "is_correct": false },
+        { "body": "önska sig något", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Aladdin ger Jasmin en ovanlig gåva. Vad är det?",
+      "choices": [
+        { "body": "En elefant", "is_correct": true },
+        { "body": "En papegoja", "is_correct": false },
+        { "body": "En magisk lampa", "is_correct": false },
+        { "body": "En tiger", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Tiana älskar att baka och laga mat till sina nära och kära. Vilket bakverk är hon känd för?",
+      "choices": [
+        { "body": "Pannkakor", "is_correct": false },
+        { "body": "Beignets", "is_correct": true },
+        { "body": "Kanelbullar", "is_correct": false },
+        { "body": "Pepparkakor", "is_correct": false }
+      ]
+    }
+  ]
+}
