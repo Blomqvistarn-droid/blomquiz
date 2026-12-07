@@ -25,6 +25,7 @@
     },
     {
       "body": "Ariel ser fram emot att fira vinterhögtiderna med familj och vänner. Vilka två av hennes vänner är en krabba och en fisk?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796634932/8d217714-b880-41ea-bd2b-9a783c5628f0.png",
       "choices": [
         { "body": "Sebastian och Flounder", "is_correct": true },
         { "body": "Sebastian och Skuttle", "is_correct": false },
@@ -44,6 +45,7 @@
     },
     {
       "body": "Aladdin ger Jasmin en ovanlig gåva. Vad är det?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796634962/e7e66d7e-865d-4576-b9dd-732134225f9b.png",
       "choices": [
         { "body": "En elefant", "is_correct": true },
         { "body": "En papegoja", "is_correct": false },
@@ -53,6 +55,7 @@
     },
     {
       "body": "Tiana älskar att baka och laga mat till sina nära och kära. Vilket bakverk är hon känd för?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796635029/6121faaa-017c-479a-9c78-38da1e2595cc.png",
       "choices": [
         { "body": "Pannkakor", "is_correct": false },
         { "body": "Beignets", "is_correct": true },
