@@ -1,197 +1,26 @@
 {
-  "name": "Julfestduellen 2026",
+  "name": "Julfest 2026",
   "type": "Easy Quiz",
-  "description": "20 blandade frågor som tar tempen på din dumhet.",
+  "description": "Några frågor om julen, livet och allt däremellan",
   "questions": [
     {
-     "body": "Vilken grupp hör vi i den här julklassikern?",
-      "audio": "Last Christmas - Wham!",
+      "body": "Vilket av följande är kommunens högsta styrande dokument?",
+      "choices": [
+        { "body": "Verksamhetsplanen", "is_correct": false },
+        { "body": "Kommunens vision", "is_correct": true },
+        { "body": "Internkontrollplanen", "is_correct": false },
+        { "body": "Personalhandboken", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken grupp hör vi i den här julklassikern?",
+      "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1796924677/Master_of_Puppets_Remastered.mp3",
       "choices": [
         { "body": "Modern Talking", "is_correct": false },
         { "body": "Wham!", "is_correct": true },
         { "body": "Pet Shop Boys", "is_correct": false },
         { "body": "Duran Duran", "is_correct": false }
       ]
-    },
-    {
-      "body": "Vem är kommunens högsta beslutande organ?",
-      "choices": [
-        { "body": "Kommunstyrelsen", "is_correct": false },
-        { "body": "Kommunfullmäktige", "is_correct": true },
-        { "body": "Kommundirektören", "is_correct": false },
-        { "body": "Kommunstyrelsens ordförande", "is_correct": false }
-      ]
-    },
-    {
-      "body": "Vilket år vann ABBA Eurovision med Waterloo?",
-      "audio": "Waterloo - ABBA",
-      "choices": [
-        { "body": "1972", "is_correct": false },
-        { "body": "1974", "is_correct": true },
-        { "body": "1976", "is_correct": false },
-        { "body": "1978", "is_correct": false }
-      ]
-    },
-    {
-      "body": "Vad heter den gröna figuren som försöker stjäla julen?",
-      "choices": [
-        { "body": "Shrek", "is_correct": false },
-        { "body": "Grinchen", "is_correct": true },
-        { "body": "Hulken", "is_correct": false },
-        { "body": "Gollum", "is_correct": false }
-      ]
-    },
-    {
-      "body": "Vilken svensk artist sjunger låten vi hör?",
-      "audio": "När vi gräver guld i USA - GES",
-      "choices": [
-        { "body": "Gyllene Tider", "is_correct": false },
-        { "body": "GES", "is_correct": true },
-        { "body": "Kent", "is_correct": false },
-        { "body": "Just D", "is_correct": false }
-      ]
-    },
-    {
-      "body": "Vad är kommunstyrelsens huvudsakliga uppgift?",
-      "choices": [
-        { "body": "Att besluta om alla bygglov", "is_correct": false },
-        { "body": "Att leda och samordna kommunens verksamhet", "is_correct": true },
-        { "body": "Att stifta Sveriges lagar", "is_correct": false },
-        { "body": "Att granska kommunens domstolar", "is_correct": false }
-      ]
-    },
-    {
-      "body": "Vilken artist sjunger den här låten?",
-      "audio": "All I Want for Christmas Is You - Mariah Carey",
-      "choices": [
-        { "body": "Whitney Houston", "is_correct": false },
-        { "body": "Céline Dion", "is_correct": false },
-        { "body": "Mariah Carey", "is_correct": true },
-        { "body": "Christina Aguilera", "is_correct": false }
-      ]
-    },
-    {
-      "body": "Vilket land brukar förknippas med traditionen att ha en julgran inomhus?",
-      "choices": [
-        { "body": "Spanien", "is_correct": false },
-        { "body": "Tyskland", "is_correct": true },
-        { "body": "Grekland", "is_correct": false },
-        { "body": "Japan", "is_correct": false }
-      ]
-    },
-    {
-      "body": "Vilken film förknippas starkt med låten vi hör?",
-      "audio": "My Heart Will Go On - Céline Dion",
-      "choices": [
-        { "body": "Pretty Woman", "is_correct": false },
-        { "body": "Titanic", "is_correct": true },
-        { "body": "The Bodyguard", "is_correct": false },
-        { "body": "Pearl Harbor", "is_correct": false }
-      ]
-    },
-    {
-      "body": "Vem beslutar normalt om kommunens budget och skattesats?",
-      "choices": [
-        { "body": "Kommunfullmäktige", "is_correct": true },
-        { "body": "Kommundirektören", "is_correct": false },
-        { "body": "Kommunens revisorer", "is_correct": false },
-        { "body": "Länsstyrelsen", "is_correct": false }
-      ]
-    },
-    {
-      "body": "Vilket band ligger bakom den här låten?",
-      "audio": "Livin' on a Prayer - Bon Jovi",
-      "choices": [
-        { "body": "Europe", "is_correct": false },
-        { "body": "Bon Jovi", "is_correct": true },
-        { "body": "Def Leppard", "is_correct": false },
-        { "body": "Guns N' Roses", "is_correct": false }
-      ]
-    },
-    {
-      "body": "Vilken svensk jultradition samlar många framför TV:n klockan 15 på julafton?",
-      "choices": [
-        { "body": "Svensson, Svensson", "is_correct": false },
-        { "body": "Karl-Bertil Jonssons julafton", "is_correct": false },
-        { "body": "Kalle Anka och hans vänner önskar God Jul", "is_correct": true },
-        { "body": "Kan du vissla Johanna", "is_correct": false }
-      ]
-    },
-    {
-      "body": "Vilken svensk artist hör vi?",
-      "audio": "Jag kommer - Veronica Maggio",
-      "choices": [
-        { "body": "Miriam Bryant", "is_correct": false },
-        { "body": "Veronica Maggio", "is_correct": true },
-        { "body": "Miss Li", "is_correct": false },
-        { "body": "Laleh", "is_correct": false }
-      ]
-    },
-    {
-      "body": "Vad kallas de politiker som sitter i kommunens nämnder?",
-      "choices": [
-        { "body": "Tjänstepersoner", "is_correct": false },
-        { "body": "Förtroendevalda", "is_correct": true },
-        { "body": "Statssekreterare", "is_correct": false },
-        { "body": "Landshövdingar", "is_correct": false }
-      ]
-    },
-    {
-      "body": "MUSIK: Vem sjunger den här klassiska jullåten?",
-      "audio": "Driving Home for Christmas - Chris Rea",
-      "choices": [
-        { "body": "Bryan Adams", "is_correct": false },
-        { "body": "Chris Rea", "is_correct": true },
-        { "body": "Rod Stewart", "is_correct": false },
-        { "body": "Phil Collins", "is_correct": false }
-      ]
-    },
-    {
-      "body": "Vilken av dessa ingredienser ingår traditionellt i Janssons frestelse?",
-      "choices": [
-        { "body": "Lax", "is_correct": false },
-        { "body": "Ansjovis", "is_correct": true },
-        { "body": "Sill i tomatsås", "is_correct": false },
-        { "body": "Tonfisk", "is_correct": false }
-      ]
-    },
-    {
-      "body": "MUSIK: Vilket årtionde släpptes låten vi hör?",
-      "audio": "Dancing Queen - ABBA",
-      "choices": [
-        { "body": "1960-talet", "is_correct": false },
-        { "body": "1970-talet", "is_correct": true },
-        { "body": "1980-talet", "is_correct": false },
-        { "body": "1990-talet", "is_correct": false }
-      ]
-    },
-    {
-      "body": "Hur ofta hålls ordinarie kommunalval i Sverige?",
-      "choices": [
-        { "body": "Vart tredje år", "is_correct": false },
-        { "body": "Vart fjärde år", "is_correct": true },
-        { "body": "Vart femte år", "is_correct": false },
-        { "body": "Vart sjätte år", "is_correct": false }
-      ]
-    },
-    {
-      "body": "MUSIK: Vilken artist hör vi i denna svenska klassiker?",
-      "audio": "Sommartider - Gyllene Tider",
-      "choices": [
-        { "body": "Tomas Ledin", "is_correct": false },
-        { "body": "Gyllene Tider", "is_correct": true },
-        { "body": "Freestyle", "is_correct": false },
-        { "body": "Magnus Uggla", "is_correct": false }
-      ]
-    },
-    {
-      "body": "FINALEN: Vilken jullåt är enligt traditionen förknippad med bjällror och en slädfärd?",
-      "choices": [
-        { "body": "White Christmas", "is_correct": false },
-        { "body": "Jingle Bells", "is_correct": true },
-        { "body": "Silent Night", "is_correct": false },
-        { "body": "Last Christmas", "is_correct": false }
-      ]
     }
-  ]
+    ]
 }
