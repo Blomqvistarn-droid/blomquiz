@@ -72,7 +72,6 @@
         { "body": "Badstugatan", "is_correct": true }
       ]
     },
-
         {
       "body": "Nu då?",
       "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796976847/33196ffd-1913-48c9-a1d2-16618a1fd10e.png",
@@ -83,7 +82,6 @@
         { "body": "Badstugatan", "is_correct": false }
       ]
     },
-
           {
       "body": "Vem skrev texten?",
       "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1796928372/Onkel_K%C3%A5nkel_Gammeldags_jul_03_Nu_%C3%A4r_det_jul_h%C3%A4r_i_v%C3%A5rt_skjul.mp3",
@@ -104,7 +102,6 @@
         { "body": "Löten", "is_correct": false }
       ]
     },
-
      {
       "body": "Vem har INTE suttit i Kultur- och fritidsnämnden?",
       "choices": [
@@ -114,7 +111,6 @@
         { "body": "Anneli Lyckeborn", "is_correct": false }
       ]
     },
-
       {
       "body": "Vem var kommunstyrelsens orförande 1999-2006?",
       "choices": [
@@ -124,7 +120,6 @@
         { "body": "Nina Slagner", "is_correct": false }
       ]
     },
-
      {
       "body": "Vilken dam finns INTE representerad i Bråten?",
        "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796978513/315660c9-dfe2-4e9c-819a-57c8ecd8802d.png",
@@ -135,7 +130,6 @@
         { "body": "Sibylla", "is_correct": false }
       ]
     },
-
        {
       "body": "Vem har inte varit ordförande i samhällsbyggnadsnämnden?",
              "choices": [
@@ -145,7 +139,6 @@
         { "body": "Ronnie Erhard", "is_correct": false }
       ]
     },
-
         {
       "body": "Hur långt är Nobelspåret?",
           "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796984599/83009a1a-8fd7-4578-baed-689ef0fb14a8.png",
@@ -156,7 +149,6 @@
         { "body": "2,7", "is_correct": false }
       ]
     },
-
            {
       "body": "Vad heter sångarna i förnamn?",
       "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1796984789/The_Pogues_-_Fairytale_Of_New_York_Official_Video.mp3",
@@ -167,6 +159,6 @@
         { "body": "Shane och Kirsty", "is_correct": true }
       ]
     }
-    
+ 
     ]
 }
