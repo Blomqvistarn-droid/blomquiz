@@ -56,7 +56,7 @@
       "body": "Vad hette Alfreds bröder?",
       "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796975694/7f761b12-18dd-465c-a31b-fee310182a36.png",
       "choices": [
-        { "body": "Immanuel, Joseph", "is_correct": false },
+        { "body": "Immanuel, Joseph och Tage", "is_correct": false },
         { "body": "Ludvig, Kristoffer och Gösta", "is_correct": false },
         { "body": "Emil, Karl och Tobias", "is_correct": false },
         { "body": "Robert, Ludvig och Emil", "is_correct": true }
@@ -112,7 +112,7 @@
       ]
     },
       {
-      "body": "Vem var kommunstyrelsens orförande 1999-2006?",
+      "body": "Vem var kommunstyrelsens ordförande 1999-2006?",
       "choices": [
         { "body": "Margareta Karlsson", "is_correct": true },
         { "body": "Matz Eriksson", "is_correct": false },
@@ -131,7 +131,7 @@
       ]
     },
        {
-      "body": "Vem har inte varit ordförande i samhällsbyggnadsnämnden?",
+      "body": "Vem har inte varit ordförande i samhällsbyggnads -nämnden?",
              "choices": [
         { "body": "Hans Karlsson", "is_correct": true },
         { "body": "Sven-Olof Axelsson", "is_correct": false },
@@ -157,6 +157,36 @@
         { "body": "Jessie och Michelle", "is_correct": false },
         { "body": "Allen och Ann", "is_correct": false },
         { "body": "Shane och Kirsty", "is_correct": true }
+      ]
+    },
+        {
+      "body": "I vilken division spelar RIK Karlskoga 2027?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796990350/cd667e27-ffff-42f1-81ff-eb1b8e450213.png",
+      "choices": [
+        { "body": "Elitettan", "is_correct": false },
+        { "body": "Divison 1 Södra", "is_correct": false },
+        { "body": "Damallsvenskan", "is_correct": false },
+        { "body": "Division 2 Västra Svealand", "is_correct": true }
+      ]
+    },
+      {
+      "body": "Vem har vi här?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796990624/fbdbe1ce-74fc-4d43-a124-f7a04b6d7ace.png",
+      "choices": [
+        { "body": "Martin Broberg", "is_correct": false },
+        { "body": "Emil Johansson", "is_correct": true},
+        { "body": "Per Karlsson", "is_correct": false },
+        { "body": "Zlatan Ibrahimovic", "is_correct": false}
+      ]
+    },
+          {
+      "body": "Vad heter karaktären i filmen?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796990872/faa9b820-0a33-4540-bff6-7f68e063e1ff.png",
+      "choices": [
+        { "body": "Åke", "is_correct": false },
+        { "body": "Gunnar", "is_correct": true},
+        { "body": "Janne", "is_correct": false },
+        { "body": "Dan", "is_correct": false }
       ]
     }
  
