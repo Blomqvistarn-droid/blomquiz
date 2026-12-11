@@ -4,7 +4,7 @@
   "description": "Några frågor om julen, livet och allt däremellan",
   "questions": [
     {
-      "body": "Vilket av följande är kommunens högsta styrande dokument?",
+      "body": "Vilket är kommunens högsta styrande dokument?",
       "choices": [
         { "body": "Verksamhetsplanen", "is_correct": false },
         { "body": "Kommunens vision", "is_correct": true },
@@ -13,14 +13,165 @@
       ]
     },
     {
-      "body": "Vilken grupp hör vi i den här julklassikern?",
+      "body": "Vilken är den här odödliga julklassikern?",
       "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1796924677/Master_of_Puppets_Remastered.mp3",
       "choices": [
-        { "body": "Modern Talking", "is_correct": false },
-        { "body": "Wham!", "is_correct": true },
-        { "body": "Pet Shop Boys", "is_correct": false },
-        { "body": "Duran Duran", "is_correct": false }
+        { "body": "Breaking the law", "is_correct": false },
+        { "body": "Master of puppets", "is_correct": true },
+        { "body": "Cowboys from Hell", "is_correct": false },
+        { "body": "Fear of the dark", "is_correct": false }
       ]
-    }
+    },
+{
+      "body": "Vem är det här?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796927695/1f6afb70-6658-4654-8892-17bb58bf8bd2.png",
+      "choices": [
+        { "body": "Arne Weise", "is_correct": false },
+        { "body": "Sven Gadde", "is_correct": true },
+        { "body": "Ronnie Erhard", "is_correct": false },
+        { "body": "Sven Melander", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vart är vi nånstans?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796928059/38ad126b-8cfb-4979-b56f-746c6f189390.png",
+      "choices": [
+        { "body": "Sandviksskolan", "is_correct": false },
+        { "body": "Stråningstorpskolan", "is_correct": true },
+        { "body": "Karlbergskolan", "is_correct": false },
+        { "body": "Bråtenskolan", "is_correct": false }
+      ]
+    },
+ {
+      "body": "Vad hette medlemmarna?",
+      "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1796928373/Just_D_-_Juligen.mp3",
+      "choices": [
+        { "body": "Pimme, Fjodor och Gurra", "is_correct": false },
+        { "body": "Adolphsson, Falk och Örn", "is_correct": false },
+        { "body": "Perra, Syd och Fritzon", "is_correct": false },
+        { "body": "Pedda Pedd, Doktor C och Gurra G", "is_correct": true }
+      ]
+    },
+    {
+      "body": "Vad hette Alfreds bröder?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796975694/7f761b12-18dd-465c-a31b-fee310182a36.png",
+      "choices": [
+        { "body": "Immanuel, Joseph", "is_correct": false },
+        { "body": "Ludvig, Kristoffer och Gösta", "is_correct": false },
+        { "body": "Emil, Karl och Tobias", "is_correct": false },
+        { "body": "Robert, Ludvig och Emil", "is_correct": true }
+      ]
+    },
+      {
+      "body": "På vilken gata står vi?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796976491/54f5e2c2-a8be-46c5-8e2c-cc56d6f71d66.png",
+      "choices": [
+        { "body": "Kungsvägen", "is_correct": false },
+        { "body": "Urbrinken", "is_correct": false },
+        { "body": "Rävåsvägen", "is_correct": false },
+        { "body": "Badstugatan", "is_correct": true }
+      ]
+    },
+
+        {
+      "body": "Nu då?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796976847/33196ffd-1913-48c9-a1d2-16618a1fd10e.png",
+      "choices": [
+        { "body": "Kungsvägen", "is_correct": false },
+        { "body": "Urbrinken", "is_correct": true },
+        { "body": "Bergsmansgatan", "is_correct": false },
+        { "body": "Badstugatan", "is_correct": false }
+      ]
+    },
+
+          {
+      "body": "Vem skrev texten?",
+      "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1796928372/Onkel_K%C3%A5nkel_Gammeldags_jul_03_Nu_%C3%A4r_det_jul_h%C3%A4r_i_v%C3%A5rt_skjul.mp3",
+      "choices": [
+        { "body": "Alice Tegnér", "is_correct": false },
+        { "body": "Rafael Hertzberg", "is_correct": true },
+        { "body": "Gullan Bornemark", "is_correct": false },
+        { "body": "Georg Riedl", "is_correct": false }
+      ]
+    },
+  {
+      "body": "Uppvuxen i vilket område?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796977618/b326eeab-6a17-46d4-9d97-7bb5c91cacd9.png",
+      "choices": [
+        { "body": "Skranta", "is_correct": true },
+        { "body": "Sandviken", "is_correct": false },
+        { "body": "Bråten", "is_correct": false },
+        { "body": "Löten", "is_correct": false }
+      ]
+    },
+
+     {
+      "body": "Vem har INTE suttit i Kultur- och fritidsnämnden?",
+      "choices": [
+        { "body": "Peter Wiklund", "is_correct": true },
+        { "body": "Janne Henriksson", "is_correct": false },
+        { "body": "Clas Rydén", "is_correct": false },
+        { "body": "Anneli Lyckeborn", "is_correct": false }
+      ]
+    },
+
+      {
+      "body": "Vem var kommunstyrelsens orförande 1999-2006?",
+      "choices": [
+        { "body": "Margareta Karlsson", "is_correct": true },
+        { "body": "Matz Eriksson", "is_correct": false },
+        { "body": "Bengt Johansson", "is_correct": false },
+        { "body": "Nina Slagner", "is_correct": false }
+      ]
+    },
+
+     {
+      "body": "Vilken dam finns INTE representerad i Bråten?",
+       "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796978513/315660c9-dfe2-4e9c-819a-57c8ecd8802d.png",
+      "choices": [
+        { "body": "Cecilia", "is_correct": true },
+        { "body": "Eva", "is_correct": false },
+        { "body": "Lisa", "is_correct": false },
+        { "body": "Sibylla", "is_correct": false }
+      ]
+    },
+
+       {
+      "body": "Vem har inte varit ordförande i samhällsbyggnadsnämnden?",
+             "choices": [
+        { "body": "Hans Karlsson", "is_correct": true },
+        { "body": "Sven-Olof Axelsson", "is_correct": false },
+        { "body": "Liselotte Eriksson", "is_correct": false },
+        { "body": "Ronnie Erhard", "is_correct": false }
+      ]
+    },
+
+        {
+      "body": "Hur långt är Nobelspåret?",
+          "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1796984599/83009a1a-8fd7-4578-baed-689ef0fb14a8.png",
+             "choices": [
+        { "body": "2,3 km", "is_correct": true },
+        { "body": "1,8 km", "is_correct": false },
+        { "body": "3,0 km", "is_correct": false },
+        { "body": "2,7", "is_correct": false }
+      ]
+    },
+
+           {
+      "body": "Vad heter sångarna i förnamn?",
+      "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1796984789/The_Pogues_-_Fairytale_Of_New_York_Official_Video.mp3",
+      "choices": [
+        { "body": "Alice och Tom", "is_correct": false },
+        { "body": "Jessie och Michelle", "is_correct": false },
+        { "body": "Allen och Ann", "is_correct": false },
+        { "body": "Shane och Kirsty", "is_correct": true }
+      ]
+    },
+
+
+
+
+
+    
     ]
 }
