@@ -23,31 +23,134 @@
         { "body": "He-man", "is_correct": false }
       ]
     },
-    {
-      "body": "Vad identifierar en IP-adress i ett nätverk?",
+      {
+      "body": "Vad betyder namnet Ralf?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798028670/b59e2391-781b-4572-8186-f1ea48cddd35.png",
       "choices": [
-        { "body": "En enhet eller ett nätverksgränssnitt", "is_correct": true },
-        { "body": "En fils storlek", "is_correct": false },
-        { "body": "En skärms upplösning", "is_correct": false },
-        { "body": "En tangentbordslayout", "is_correct": false }
+        { "body": "Hönsbuljong", "is_correct": false },
+        { "body": "Varg och skog", "is_correct": false },
+        { "body": "Alv och vis", "is_correct": false },
+        { "body": "Råd och varg", "is_correct": true }
       ]
     },
     {
-      "body": "Vilket transportprotokoll ger tillförlitlig leverans i rätt ordning?",
+      "body": "Vad heter flygplatsen vi flög till Kroatien från?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798025684/20250913_161508.jpg",
       "choices": [
-        { "body": "TCP", "is_correct": true },
-        { "body": "UDP", "is_correct": false },
-        { "body": "IP", "is_correct": false },
-        { "body": "ARP", "is_correct": false }
+        { "body": "Säve", "is_correct": false },
+        { "body": "Landvetter", "is_correct": true },
+        { "body": "Västerås airport", "is_correct": false },
+        { "body": "Arlanda", "is_correct": false }
       ]
     },
     {
-      "body": "Vilken enhet kopplar vanligtvis ihop datorer i samma lokala nätverk?",
+      "body": "Vilket klassisk stycke är det här?",
+      "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1798026675/Mozart_-_Rondo_Alla_Turca_Turkish_March.mp3",
       "choices": [
-        { "body": "Switch", "is_correct": true },
-        { "body": "Projektor", "is_correct": false },
-        { "body": "Skanner", "is_correct": false },
-        { "body": "Högtalare", "is_correct": false }
+        { "body": "Rondo alla turca", "is_correct": true },
+        { "body": "Eine kleine nachtmusik", "is_correct": false },
+        { "body": "Beethovens 9:e symfoni", "is_correct": false },
+        { "body": "Am de schöne", "is_correct": false }
+      ]
+    },
+     {
+      "body": "Vad fiskades här?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798025684/20240724_191809.jpg",
+      "choices": [
+        { "body": "Räkor", "is_correct": false },
+        { "body": "Hummer", "is_correct": false },
+        { "body": "Kräftor", "is_correct": true },
+        { "body": "Mört", "is_correct": false }
+      ]
+    },
+     {
+      "body": "Vad heter pojken?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798027211/2cf96f65-f862-47bd-8c04-dc0772384f0a.png",
+      "choices": [
+        { "body": "Konny MacCallister", "is_correct": false },
+        { "body": "Donald MacCallister", "is_correct": false },
+        { "body": "Kevin MacCallister", "is_correct": true },
+        { "body": "Melwin MacCallister", "is_correct": false }
+      ]
+    },
+     {
+      "body": "Vilken julig låt är det här?",
+      "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1798026673/Jussi_Bj%C3%B6rling_-_O_Helga_Natt.mp3",
+      "choices": [
+        { "body": "Helga natt", "is_correct": true },
+        { "body": "Staffans stallvisa", "is_correct": false },
+        { "body": "Nu är det jul", "is_correct": false },
+        { "body": "Sankta lucia", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad hette servitören?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798025685/20250920_172846.jpg",
+      "choices": [
+        { "body": "Jimmy", "is_correct": false },
+        { "body": "Peter", "is_correct": true },
+        { "body": "Kevin", "is_correct": false },
+        { "body": "Ron", "is_correct": false }
+      ]
+    },
+     {
+      "body": "Vad är det här för bil?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798027804/3737e727-9453-4947-b963-7c9533a76efc.png",
+      "choices": [
+        { "body": "Maserati", "is_correct": false },
+        { "body": "Porsche", "is_correct": false },
+        { "body": "Ferrari", "is_correct": false },
+        { "body": "Lamborghini", "is_correct": true }
+      ]
+    },
+     {
+      "body": "Vilken typ av papegoja fanns i Nerja?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798028058/be984141-74dc-40dd-bcd8-a3231aae7894.png",
+      "choices": [
+        { "body": "Dvärgpaegoja", "is_correct": false },
+        { "body": "Ara", "is_correct": false },
+        { "body": "Grön jako", "is_correct": false },
+        { "body": "Munkparakit", "is_correct": true }
+      ]
+    },
+        {
+      "body": "Vad heter den här stället?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798028353/27979e9b-1893-49cc-aa9f-9e060155a91b.png",
+      "choices": [
+        { "body": "Medborgarplatsen", "is_correct": false },
+        { "body": "Alfred Nobels torg", "is_correct": false },
+        { "body": "Hötorget", "is_correct": false },
+        { "body": "Sergels torg", "is_correct": true }
+      ]
+    },
+         {
+      "body": "Vilka sjöng att man ska ha husvagn?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798028241/d66297a6-1add-4c63-854e-b584b22c0a12.png",
+      "choices": [
+        { "body": "Galenskaparna", "is_correct": true },
+        { "body": "Ronny & Ragge", "is_correct": false },
+        { "body": "Kenneth and the knutters", "is_correct": false },
+        { "body": "Svenne Rubins", "is_correct": false }
+      ]
+    },
+        {
+      "body": "Vilket datum är det här?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798028599/032e26a9-33d6-44ea-9194-cc77a2cec93b.png",
+      "choices": [
+        { "body": "4 januari 2014", "is_correct": true },
+        { "body": "26 augusti 1957", "is_correct": false },
+        { "body": "29 februari 2018", "is_correct": false },
+        { "body": "8 mars 1960", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vad händer innan drömmen kommer åter?",
+      "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1798026672/Cinderella_-_The_Work_Song_Swedish.mp3",
+      "choices": [
+        { "body": "Knäna darrar", "is_correct": true },
+        { "body": "Huvudet exploderar", "is_correct": false },
+        { "body": "Lungan låter", "is_correct": false },
+        { "body": "Hjärtat gråter", "is_correct": true }
       ]
     }
   ]
