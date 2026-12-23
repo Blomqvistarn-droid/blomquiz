@@ -4,7 +4,7 @@
   "description": "Ett quiz om vad du kan om julen",
   "questions": [
     {
-      "body": "Från viket land kommer jultomten?",
+      "body": "Från vilket land kommer jultomten?",
       "image": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Merry_Old_Santa_Claus_by_Thomas_Nast.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
       "choices": [
         { "body": "Tyskland", "is_correct": true },
@@ -23,7 +23,7 @@
         { "body": "He-man", "is_correct": false }
       ]
     },
-      {
+    {
       "body": "Vad betyder namnet Ralf?",
       "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798028670/b59e2391-781b-4572-8186-f1ea48cddd35.png",
       "choices": [
@@ -44,16 +44,16 @@
       ]
     },
     {
-      "body": "Vilket klassisk stycke är det här?",
+      "body": "Vilket klassiskt stycke är det här?",
       "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1798026675/Mozart_-_Rondo_Alla_Turca_Turkish_March.mp3",
       "choices": [
         { "body": "Rondo alla turca", "is_correct": true },
-        { "body": "Eine kleine nachtmusik", "is_correct": false },
+        { "body": "Eine kleine Nachtmusik", "is_correct": false },
         { "body": "Beethovens 9:e symfoni", "is_correct": false },
-        { "body": "Am de schöne", "is_correct": false }
+        { "body": "An der schönen blauen Donau", "is_correct": false }
       ]
     },
-     {
+    {
       "body": "Vad fiskades här?",
       "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798025684/20240724_191809.jpg",
       "choices": [
@@ -63,24 +63,24 @@
         { "body": "Mört", "is_correct": false }
       ]
     },
-     {
+    {
       "body": "Vad heter pojken?",
       "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798027211/2cf96f65-f862-47bd-8c04-dc0772384f0a.png",
       "choices": [
-        { "body": "Konny MacCallister", "is_correct": false },
-        { "body": "Donald MacCallister", "is_correct": false },
-        { "body": "Kevin MacCallister", "is_correct": true },
-        { "body": "Melwin MacCallister", "is_correct": false }
+        { "body": "Konny McCallister", "is_correct": false },
+        { "body": "Donald McCallister", "is_correct": false },
+        { "body": "Kevin McCallister", "is_correct": true },
+        { "body": "Melwin McCallister", "is_correct": false }
       ]
     },
-     {
+    {
       "body": "Vilken julig låt är det här?",
       "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1798026673/Jussi_Bj%C3%B6rling_-_O_Helga_Natt.mp3",
       "choices": [
-        { "body": "Helga natt", "is_correct": true },
+        { "body": "O helga natt", "is_correct": true },
         { "body": "Staffans stallvisa", "is_correct": false },
         { "body": "Nu är det jul", "is_correct": false },
-        { "body": "Sankta lucia", "is_correct": false }
+        { "body": "Sankta Lucia", "is_correct": false }
       ]
     },
     {
@@ -93,7 +93,7 @@
         { "body": "Ron", "is_correct": false }
       ]
     },
-     {
+    {
       "body": "Vad är det här för bil?",
       "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798027804/3737e727-9453-4947-b963-7c9533a76efc.png",
       "choices": [
@@ -103,18 +103,18 @@
         { "body": "Lamborghini", "is_correct": true }
       ]
     },
-     {
+    {
       "body": "Vilken typ av papegoja fanns i Nerja?",
       "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798028058/be984141-74dc-40dd-bcd8-a3231aae7894.png",
       "choices": [
-        { "body": "Dvärgpaegoja", "is_correct": false },
+        { "body": "Dvärgpapegoja", "is_correct": false },
         { "body": "Ara", "is_correct": false },
         { "body": "Grön jako", "is_correct": false },
         { "body": "Munkparakit", "is_correct": true }
       ]
     },
-        {
-      "body": "Vad heter den här stället?",
+    {
+      "body": "Vad heter det här stället?",
       "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798028353/27979e9b-1893-49cc-aa9f-9e060155a91b.png",
       "choices": [
         { "body": "Medborgarplatsen", "is_correct": false },
@@ -123,17 +123,17 @@
         { "body": "Sergels torg", "is_correct": true }
       ]
     },
-         {
+    {
       "body": "Vilka sjöng att man ska ha husvagn?",
       "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798028241/d66297a6-1add-4c63-854e-b584b22c0a12.png",
       "choices": [
         { "body": "Galenskaparna", "is_correct": true },
         { "body": "Ronny & Ragge", "is_correct": false },
-        { "body": "Kenneth and the knutters", "is_correct": false },
+        { "body": "Kenneth and the Knutters", "is_correct": false },
         { "body": "Svenne Rubins", "is_correct": false }
       ]
     },
-        {
+    {
       "body": "Vilket datum är det här?",
       "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798028599/032e26a9-33d6-44ea-9194-cc77a2cec93b.png",
       "choices": [
@@ -150,7 +150,7 @@
         { "body": "Knäna darrar", "is_correct": true },
         { "body": "Huvudet exploderar", "is_correct": false },
         { "body": "Lungan låter", "is_correct": false },
-        { "body": "Hjärtat gråter", "is_correct": true }
+        { "body": "Hjärtat gråter", "is_correct": false }
       ]
     }
   ]
