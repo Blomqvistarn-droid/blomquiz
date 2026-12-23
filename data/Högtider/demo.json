@@ -147,10 +147,30 @@
       "body": "Vad händer innan drömmen kommer åter?",
       "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1798026672/Cinderella_-_The_Work_Song_Swedish.mp3",
       "choices": [
-        { "body": "Knäna darrar", "is_correct": true },
+        { "body": "Knäna darrar", "is_correct": false },
         { "body": "Huvudet exploderar", "is_correct": false },
         { "body": "Lungan låter", "is_correct": false },
-        { "body": "Hjärtat gråter", "is_correct": false }
+        { "body": "Hjärtat gråter", "is_correct": true }
+      ]
+    }
+     {
+      "body": "Vad händer innan drömmen kommer åter?",
+      "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1798026672/Cinderella_-_The_Work_Song_Swedish.mp3",
+      "choices": [
+        { "body": "Knäna darrar", "is_correct": false },
+        { "body": "Huvudet exploderar", "is_correct": false },
+        { "body": "Lungan låter", "is_correct": false },
+        { "body": "Hjärtat gråter", "is_correct": true }
+      ]
+    }
+     {
+      "body": "Vem sjunger originalet?",
+      "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1798026672/Cinderella_-_The_Work_Song_Swedish.mp3",
+      "choices": [
+        { "body": "Miss li", "is_correct": false },
+        { "body": "Laleh", "is_correct": false },
+        { "body": "Myra Granberg", "is_correct": false },
+        { "body": "Miriam Bryant", "is_correct": true }
       ]
     }
   ]
