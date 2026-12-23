@@ -57,9 +57,9 @@
       "body": "Vad fiskades här?",
       "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798025684/20240724_191809.jpg",
       "choices": [
-        { "body": "Räkor", "is_correct": false },
+        { "body": "Kräftor", "is_correct": false },
         { "body": "Hummer", "is_correct": false },
-        { "body": "Kräftor", "is_correct": true },
+        { "body": "Krabbor", "is_correct": true },
         { "body": "Mört", "is_correct": false }
       ]
     },
