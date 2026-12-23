@@ -152,20 +152,30 @@
         { "body": "Lungan låter", "is_correct": false },
         { "body": "Hjärtat gråter", "is_correct": true }
       ]
-    }
+    },
      {
-      "body": "Vad händer innan drömmen kommer åter?",
-      "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1798026672/Cinderella_-_The_Work_Song_Swedish.mp3",
+      "body": "Vad heter det här havet?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798025684/20250919_124418.jpg",
       "choices": [
-        { "body": "Knäna darrar", "is_correct": false },
-        { "body": "Huvudet exploderar", "is_correct": false },
-        { "body": "Lungan låter", "is_correct": false },
-        { "body": "Hjärtat gråter", "is_correct": true }
+        { "body": "Östersjön", "is_correct": false },
+        { "body": "Adriatiska havet", "is_correct": true },
+        { "body": "Medelhavet", "is_correct": false },
+        { "body": "Kosterhavet", "is_correct": false }
       ]
-    }
+    },
+          {
+      "body": "Vem finns inte med på bilden?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798046699/b9d87381-6b66-4c81-918d-5326b5349a8d.png",
+      "choices": [
+        { "body": "Kalle", "is_correct": false },
+        { "body": "Knatte", "is_correct": true },
+        { "body": "Musse Pigg", "is_correct": false },
+        { "body": "Långben", "is_correct": false }
+      ]
+    },
      {
       "body": "Vem sjunger originalet?",
-      "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1798026672/Cinderella_-_The_Work_Song_Swedish.mp3",
+      "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1798046252/0db5f81c-5e9f-4149-95d3-f09cebcb7859.mp3",
       "choices": [
         { "body": "Miss li", "is_correct": false },
         { "body": "Laleh", "is_correct": false },
