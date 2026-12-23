@@ -1,7 +1,7 @@
 {
   "name": "Julquiz 2026",
   "type": "Easy Quiz",
-  "description": "Ett quiz om vad du kan om julen",
+  "description": "Ett quiz om vad du kan om julen och lite allt möjligt där emellan",
   "questions": [
     {
       "body": "Från vilket land kommer jultomten?",
