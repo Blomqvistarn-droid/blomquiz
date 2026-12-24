@@ -28,7 +28,7 @@
       "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798028670/b59e2391-781b-4572-8186-f1ea48cddd35.png",
       "choices": [
         { "body": "Hönsbuljong", "is_correct": false },
-        { "body": "Varg och skog", "is_correct": false },
+        { "body": "Brysselkål", "is_correct": false },
         { "body": "Alv och vis", "is_correct": false },
         { "body": "Råd och varg", "is_correct": true }
       ]
