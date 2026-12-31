@@ -1,0 +1,115 @@
+{
+  "name": "Nyårsquiz 2026",
+  "type": "Easy Quiz",
+  "description": "Ett quiz om året som gått",
+  "questions": [
+    {
+      "body": "Angelica och Kristin satsade på en ny karriär. Som vad?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798711759/0a230f54-d316-4ed7-8463-9cafa5f294e6.png",
+      "choices": [
+        { "body": "Målare", "is_correct": true },
+        { "body": "Snickare", "is_correct": false },
+        { "body": "Murare", "is_correct": false },
+        { "body": "Elektriker", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Var är det här?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798712390/400c00b4-fec0-4718-93db-c54d6b3f896a.png",
+      "choices": [
+        { "body": "Skärhamn", "is_correct": true },
+        { "body": "Kil", "is_correct": false },
+        { "body": "Degerfors", "is_correct": false },
+        { "body": "Alnön", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Hur långt är det till Tjörn?",
+      "choices": [
+        { "body": "300 meter", "is_correct": false },
+        { "body": "25 km", "is_correct": false },
+        { "body": "25 mil", "is_correct": false },
+        { "body": "30 mil", "is_correct": true }
+      ]
+    },
+    {
+      "body": "I vilken stad landade vi i Spanien?",
+      "choices": [
+        { "body": "Madrid", "is_correct": false },
+        { "body": "Málaga", "is_correct": true },
+        { "body": "Barcelona", "is_correct": false },
+        { "body": "Sevilla", "is_correct": false }
+      ]
+    },
+    {
+      "body": "På vilken plats kom den här låten i finalen?",
+      "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1798713120/Medina_-_Viva_L_Amor.mp3",
+      "choices": [
+        { "body": "3", "is_correct": true },
+        { "body": "2", "is_correct": false },
+        { "body": "1", "is_correct": false },
+        { "body": "5", "is_correct": false }
+      ]
+    },
+    {
+      "body": "När var det solförmörkelse?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798713304/bbafd94c-8dd3-41f3-8d82-5ee1f5c7ff10.png",
+      "choices": [
+        { "body": "12 juni", "is_correct": false },
+        { "body": "12 juli", "is_correct": false },
+        { "body": "12 augusti", "is_correct": true },
+        { "body": "12 september", "is_correct": false }
+      ]
+    },
+    {
+      "body": "På vilken skola går de?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798713537/e248bb51-e79c-46ad-9715-6f67192d73f9.png",
+      "choices": [
+        { "body": "Dalliden", "is_correct": false },
+        { "body": "Karlberg", "is_correct": false },
+        { "body": "Sannerud", "is_correct": true },
+        { "body": "Chalmers", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilken låt är det här?",
+      "audio": "https://res.cloudinary.com/f7l2a3wu/video/upload/v1798714371/FELICIA_-_My_System_Official_Lyric_Video.mp3",
+      "choices": [
+        { "body": "My System", "is_correct": true },
+        { "body": "Viva L’Amor", "is_correct": false },
+        { "body": "Euphoria", "is_correct": false },
+        { "body": "Raggen går", "is_correct": false }
+      ]
+    },
+    {
+      "body": "Vilket nummer i ordningen hade årets film?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798714136/b885bc97-e815-44e5-9b04-d155692ff588.png",
+      "choices": [
+        { "body": "3", "is_correct": false },
+        { "body": "5", "is_correct": true },
+        { "body": "4", "is_correct": false },
+        { "body": "6", "is_correct": false }
+      ]
+    },
+    {
+      "body": "I vilken bana klättrar man in under toaletten?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798714537/bdb9531d-434b-4739-a13b-f32b58ecb329.png",
+      "choices": [
+        { "body": "Illuminati", "is_correct": false },
+        { "body": "Borgen", "is_correct": false },
+        { "body": "Fängelset", "is_correct": false },
+        { "body": "Flykten", "is_correct": true }
+      ]
+    },
+    {
+      "body": "Vad åt farmor för fika i morse?",
+      "image": "https://res.cloudinary.com/f7l2a3wu/image/upload/v1798715511/576f40da-83b2-4d8a-b8f8-249224bb2b04.png",
+      "choices": [
+        { "body": "Budapestbakelse", "is_correct": false },
+        { "body": "Inget", "is_correct": false },
+        { "body": "Prinsesstårta", "is_correct": false },
+        { "body": "--", "is_correct": true }
+      ]
+    }
+  ]
+}
