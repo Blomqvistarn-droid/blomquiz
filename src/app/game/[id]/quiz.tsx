@@ -71,7 +71,7 @@ export default function Quiz({ view, playerId, selectedChoiceId, onAnswer }: {
         <span className="answer-feedback-icon" aria-hidden="true">{selectedIsCorrect ? '✓' : selectedChoiceId ? '×' : '–'}</span>
         <div><strong className="block text-lg">{selectedIsCorrect ? 'Rätt' : selectedChoiceId ? 'Fel' : 'Tiden är slut'}</strong><p className="mt-1 text-sm font-medium opacity-80">Värden går snart vidare till nästa fråga.</p></div>
       </div>
-      {view.teamInfo && <div className="mt-5"><TeamStandings standings={view.teamInfo.standings} myTeamId={view.myTeamId} /></div>}
+      {view.teamInfo && view.teamInfo.standings.length > 0 && <div className="mt-5"><TeamStandings standings={view.teamInfo.standings} myTeamId={view.myTeamId} /></div>}
       {view.leaderboard.length > 0 && <div className="mt-5"><LiveLeaderboard entries={view.leaderboard} myId={playerId} total={view.playerCount} /></div>}
     </>}
   </div>

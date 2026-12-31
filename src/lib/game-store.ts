@@ -281,8 +281,12 @@ function visibleLimit(game: StoredGame, total: number): number {
   return v === 'hide' ? 0 : v === 'top1' ? 1 : v === 'top3' ? 3 : v === 'top10' ? 10 : total
 }
 
+function isLastQuestion(game: StoredGame) {
+  return game.questionIndex >= game.quiz.questions.length - 1
+}
+
 function liveLeaderboard(game: StoredGame, player?: Player): LeaderboardEntry[] {
-  if (game.phase !== 'quiz' || !game.isAnswerRevealed) return []
+  if (game.phase !== 'quiz' || !game.isAnswerRevealed || isLastQuestion(game)) return []
   const ranked = computeResults(game).map((result, index) => ({ ...result, rank: index + 1 }))
   const limit = visibleLimit(game, ranked.length)
   if (limit === 0) return []
@@ -462,7 +466,7 @@ export function playerView(game: StoredGame, player?: Player): PlayerGameView {
       correctCount: playerResult.correctCount,
     } : null,
     teamMode: game.teamMode,
-    teamInfo: game.teamMode ? { assignment: game.teamAssignment, teams: teamSummaries(game), standings: game.phase === 'lobby' ? [] : teamStandings(game) } : null,
+    teamInfo: game.teamMode ? { assignment: game.teamAssignment,     teams: teamSummaries(game), standings: game.phase === 'lobby' || (game.phase === 'quiz' && isLastQuestion(game)) ? [] : teamStandings(game) } : null,
     myTeamId: player?.teamId ?? null,
     leaderboard: liveLeaderboard(game, player),
     playerCount: game.players.length,
