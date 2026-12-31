@@ -108,7 +108,7 @@
         { "body": "Budapestbakelse", "is_correct": false },
         { "body": "Inget", "is_correct": false },
         { "body": "Prinsesstårta", "is_correct": false },
-        { "body": "--", "is_correct": true }
+        { "body": "Kladdkaka med grädde", "is_correct": true }
       ]
     }
   ]
